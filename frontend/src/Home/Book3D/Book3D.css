@@ -1,0 +1,225 @@
+.b3d {
+  --t: 5px;
+  --i: 7px;
+  --g: 9px;
+  --b: 3px; /* board thickness, overhang, spine gap, spine curve */
+  --hw: calc(var(--w) / 2);
+  --hh: calc(var(--h) / 2);
+  --hd: calc(var(--d) / 2);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(var(--h) * 1.4);
+  perspective: 1500px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.b3d:active {
+  cursor: grabbing;
+}
+.b3d-book {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Every face is centred, sized with --fw/--fh, then moved with translate3d + rotate */
+.b3d-f {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--fw);
+  height: var(--fh);
+  margin-left: calc(var(--fw) / -2);
+  margin-top: calc(var(--fh) / -2);
+  backface-visibility: hidden;
+}
+
+/* Boards */
+.b3d-front,
+.b3d-back,
+.b3d-front-in,
+.b3d-back-in {
+  --fw: var(--w);
+  --fh: var(--h);
+}
+.b3d-front {
+  transform: translate3d(0, 0, var(--hd));
+  background: var(--cover) center / cover;
+  border-radius: 1px 5px 5px 1px;
+  overflow: hidden;
+}
+.b3d-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.4) 0 1.5%,
+      rgba(255, 255, 255, 0.14) 3.5%,
+      rgba(0, 0, 0, 0.18) 6%,
+      transparent 9%
+    ),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 42%);
+}
+.b3d-back {
+  transform: translate3d(0, 0, calc(-1 * var(--hd))) rotateY(180deg);
+  background: var(--cover);
+}
+.b3d-front-in {
+  transform: translate3d(0, 0, calc(var(--hd) - var(--t))) rotateY(180deg);
+  background: #f5f5f5;
+}
+.b3d-back-in {
+  transform: translate3d(0, 0, calc(var(--t) - var(--hd)));
+  background: #f5f5f5;
+}
+.b3d-placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 2px dashed rgba(255, 255, 255, 0.65);
+  border-radius: inherit;
+  color: #fff;
+  font:
+    500 1rem/1.4 "Poppins",
+    system-ui,
+    sans-serif;
+}
+
+/* Board edges */
+.b3d-er {
+  --fw: var(--t);
+  --fh: var(--h);
+}
+.b3d-et,
+.b3d-eb {
+  --fw: var(--w);
+  --fh: var(--t);
+}
+.b3d-er,
+.b3d-et,
+.b3d-eb {
+  background: var(--edge);
+}
+.b3d .fz {
+  --z: calc(var(--hd) - var(--t) / 2);
+}
+.b3d .bz {
+  --z: calc(var(--t) / 2 - var(--hd));
+}
+.b3d-er {
+  transform: translate3d(var(--hw), 0, var(--z)) rotateY(90deg);
+}
+.b3d-et {
+  transform: translate3d(0, calc(-1 * var(--hh)), var(--z)) rotateX(90deg);
+}
+.b3d-eb {
+  transform: translate3d(0, var(--hh), var(--z)) rotateX(-90deg);
+}
+
+/* White page block, inset from the boards */
+.b3d-pr {
+  --fw: calc(var(--d) - 2 * var(--t));
+  --fh: calc(var(--h) - 2 * var(--i));
+  transform: translate3d(calc(var(--hw) - var(--i)), 0, 0) rotateY(90deg);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.22),
+      transparent 14%,
+      transparent 86%,
+      rgba(0, 0, 0, 0.22)
+    ),
+    repeating-linear-gradient(90deg, #fff 0 1.5px, #d6d9de 1.5px 2.5px);
+}
+.b3d-pt,
+.b3d-pb {
+  --fw: calc(var(--w) - var(--g) - var(--i));
+  --fh: calc(var(--d) - 2 * var(--t));
+  background:
+    linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22),
+      transparent 14%,
+      transparent 86%,
+      rgba(0, 0, 0, 0.22)
+    ),
+    repeating-linear-gradient(0deg, #fff 0 1.5px, #d6d9de 1.5px 2.5px);
+}
+.b3d-pt {
+  transform: translate3d(
+      calc((var(--g) - var(--i)) / 2),
+      calc(var(--i) - var(--hh)),
+      0
+    )
+    rotateX(90deg);
+}
+.b3d-pb {
+  transform: translate3d(
+      calc((var(--g) - var(--i)) / 2),
+      calc(var(--hh) - var(--i)),
+      0
+    )
+    rotateX(-90deg);
+}
+
+/* Rounded spine: 5 angled strips */
+.b3d-seg {
+  --fw: calc(var(--d) / 5 + 1px);
+  --fh: var(--h);
+  transform: translate3d(
+      calc(-1 * var(--hw) - var(--b) * (1 - var(--n) * var(--n) / 6.25)),
+      0,
+      calc(var(--n) * var(--d) / 5)
+    )
+    rotateY(calc(-90deg + var(--n) * 9deg));
+  background:
+    linear-gradient(
+      transparent 6%,
+      rgba(255, 255, 255, 0.3) 6% 6.8%,
+      transparent 6.8% 93.2%,
+      rgba(255, 255, 255, 0.3) 93.2% 94%,
+      transparent 94%
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.18)),
+    var(--cover);
+}
+
+/* Ribbon bookmark */
+.b3d-ribbon {
+  --fw: 9px;
+  --fh: 48px;
+  backface-visibility: visible;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.3),
+      transparent 50%,
+      rgba(0, 0, 0, 0.3)
+    ),
+    var(--ribbon, var(--cover));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  transform: translate3d(calc(var(--hw) / 3), calc(var(--hh) + 14px), -1px)
+    rotateX(-5deg);
+}
+
+.b3d-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) * 0.08);
+  width: calc(var(--w) * 1.25);
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), transparent);
+  pointer-events: none;
+}

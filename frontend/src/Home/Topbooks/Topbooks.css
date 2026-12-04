@@ -1,0 +1,216 @@
+.topbooks {
+  padding: 40px 60px;
+  color: var(--text-h);
+  box-sizing: border-box;
+}
+
+.topbooks__header {
+  margin-bottom: 28px;
+}
+
+.topbooks__state {
+  margin: 0;
+  padding: 32px 20px;
+  border: 1px solid rgba(3, 1, 100, 0.08);
+  border-radius: 16px;
+  color: var(--text, #525252);
+  background: #fff;
+  text-align: center;
+  font-size: 14px;
+}
+
+.topbooks__error {
+  color: #a32626;
+  background: #fff0ef;
+}
+
+.topbooks__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.topbook-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(23, 20, 63, 0.06);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.sale_tag {
+  font-size: 12px;
+  font-weight: 550;
+  padding: 4px 10px;
+  background-color: var(--Highlight);
+  color: var(--dark-primary);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 50px;
+}
+
+.topbook-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(23, 20, 63, 0.12);
+}
+
+.topbook-card {
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.topbook-card__artwork {
+  display: grid;
+  min-height: 224px;
+  padding: 22px;
+  box-sizing: border-box;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 110%,
+      rgba(3, 1, 100, 0.14),
+      transparent 58%
+    ),
+    #e8eafc;
+}
+
+/* #E8EAFC #fff4d2 */
+
+.topbook-card__cover {
+  box-shadow:
+    -8px 10px 20px rgba(23, 20, 63, 0.2),
+    inset 3px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+.topbook-card__details {
+  padding: 18px 20px 20px;
+}
+
+.topbook-card__author {
+  margin: 0 0 7px;
+  color: var(--Secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.topbook-card__title {
+  display: -webkit-box;
+  min-height: 48px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--dark-primary);
+  font-family: "Fraunces", serif;
+  font-size: 19px;
+  line-height: 1.28;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.topbook-card__subtitle {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.topbook-card__purchase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.topbook-card__price {
+  margin: 0;
+  color: var(--dark-primary);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.topbook-card__price span {
+  margin-left: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.topbook-card__add {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  isolation: isolate;
+  color: #fff;
+  background: var(--Secondary);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.topbook-card__add:hover {
+  transform: scale(1.06);
+  background: #e83a00;
+}
+
+.topbook-card__add:focus-visible {
+  outline: 2px solid var(--dark-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .topbooks__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .topbooks {
+    padding: 36px 22px;
+  }
+
+  .topbooks__grid {
+    gap: 14px;
+  }
+
+  .topbook-card__artwork {
+    min-height: 190px;
+    padding: 16px;
+  }
+
+  .topbook-card__details {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbooks__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbook-card__artwork {
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbook-card,
+  .topbook-card__add {
+    transition: none;
+  }
+}

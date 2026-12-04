@@ -1,0 +1,175 @@
+.dashboard {
+  display: flex;
+  flex: 6;
+  height: 100vh;
+  background-color: var(--dark-primary);
+}
+
+.bashboard_nav {
+  flex: 1;
+  color: white;
+  min-width: 220px;
+  padding: 32px 22px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 0 0, rgba(255, 196, 0, 0.12), transparent 34%),
+    var(--dark-primary);
+}
+
+.bashboard_nav nav {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bashboard_nav h1 {
+  margin: 0;
+  padding: 0 12px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.bashboard_nav ul {
+  display: grid;
+  gap: 8px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bashboard_nav li {
+  list-style: none;
+}
+
+.bashboard_nav li button {
+  width: 100%;
+  padding: 13px 14px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.bashboard_nav li button.dashboard-nav-active {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 3px 0 0 var(--Highlight);
+}
+
+.bashboard_nav li button:hover {
+  transform: translateX(3px);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bashboard_nav li button.dashboard-nav-active:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.bashboard_nav li button:focus-visible {
+  outline: 2px solid var(--Highlight);
+  outline-offset: 3px;
+}
+
+.dashboard-page-placeholder {
+  padding: 30px;
+  color: var(--text-h);
+}
+
+.dashboard-page-kicker {
+  margin: 0 0 10px;
+  color: var(--Secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.dashboard-page-placeholder h2 {
+  margin: 0;
+  color: var(--contact-data-indigo);
+  font-family: "Fraunces", serif;
+  font-size: 30px;
+  line-height: 1.12;
+}
+
+.dashboard-page-placeholder > p:not(.dashboard-page-kicker) {
+  margin: 8px 0 0;
+  color: var(--contact-data-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dashboard-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.dashboard-shortcuts button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 190px;
+  padding: 15px 18px;
+  border: 1px solid rgba(3, 1, 100, 0.1);
+  border-radius: 12px;
+  color: var(--dark-primary);
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(23, 20, 63, 0.06);
+}
+
+.dashboard-shortcuts button span {
+  color: var(--Secondary);
+}
+
+.dashboard-shortcuts button:hover {
+  border-color: var(--Secondary);
+}
+
+@media (max-width: 700px) {
+  .bashboard_nav {
+    min-width: 180px;
+    padding: 24px 14px;
+  }
+
+  .bashboard_nav h1 {
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 20px;
+  }
+
+  .bashboard_nav li button {
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+}
+
+.dashboard > :last-child {
+  flex: 5;
+  background-color: #ffffff;
+  margin: 20px;
+  border-radius: 30px;
+  overflow-y: auto;
+}

@@ -1,0 +1,251 @@
+.book-stage {
+  perspective: 700px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.book {
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  position: relative;
+  width: var(--book-w);
+  height: var(--book-h);
+  transform-style: preserve-3d;
+  transform: rotate(var(--book-rotate));
+  transform-origin: bottom right;
+  transition: transform 0.55s var(--ease);
+}
+
+/* Cast shadow that travels with the book */
+.book-shadow {
+  position: absolute;
+  inset: 8px 0 -2px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  filter: blur(10px);
+  transform: translate(-10px, 10px);
+  transition:
+    transform 0.55s var(--ease),
+    opacity 0.55s var(--ease),
+    filter 0.55s var(--ease);
+  pointer-events: none;
+}
+
+.book-pages {
+  position: absolute;
+  inset: 3px 0 3px 3px;
+  border-radius: 2px 6px 6px 2px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 9px,
+      rgba(0, 0, 0, 0.07) 9px 10px
+    ),
+    #f3eee2;
+  box-shadow: inset 8px 0 10px -6px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition: transform 0.55s var(--ease);
+}
+
+/* Shade cast on the pages by the opening cover */
+.book-pages::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.12) 35%,
+    rgba(0, 0, 0, 0) 65%
+  );
+  opacity: 0;
+  transition: opacity 0.55s var(--ease);
+}
+
+.book-cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 8px 8px 3px;
+  overflow: hidden;
+  isolation: isolate;
+  transform-origin: left center;
+  transition:
+    transform 0.55s var(--ease),
+    filter 0.55s var(--ease);
+  box-shadow:
+    inset -2px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Spine hinge groove */
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(255, 255, 255, 0.28) 2.5%,
+    rgba(0, 0, 0, 0.32) 6%,
+    rgba(255, 255, 255, 0.1) 9%,
+    rgba(255, 255, 255, 0) 14%
+  );
+}
+
+/* Curved surface, gloss, and edge falloff */
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.14) 45%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 14%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(0, 0, 0, 0.18) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(0, 0, 0, 0) 20%,
+      rgba(0, 0, 0, 0) 80%,
+      rgba(0, 0, 0, 0.12) 100%
+    );
+}
+
+/* ---------- Hover triggers ----------
+   The book itself, or any parent card with .book-hover */
+:is(.book-stage:hover, .book-hover:hover .book-stage, .book-stage:focus-within)
+  .book-cover {
+  transform: rotateY(calc(var(--book-open) * -1));
+  filter: brightness(0.9);
+}
+
+:is(.book-stage:hover, .book-hover:hover .book-stage, .book-stage:focus-within)
+  .book-pages::after {
+  opacity: 1;
+}
+
+/* ---------- Variant 1: swing open ---------- */
+:is(
+    .book-stage--swing:hover,
+    .book-hover:hover .book-stage--swing,
+    .book-stage--swing:focus-within
+  )
+  .book {
+  transform: rotate(0deg) translateX(calc(var(--book-w) * 0.13));
+}
+
+:is(
+    .book-stage--swing:hover,
+    .book-hover:hover .book-stage--swing,
+    .book-stage--swing:focus-within
+  )
+  .book-shadow {
+  transform: translate(-12px, 12px) scale(1.04);
+  opacity: 0.9;
+}
+
+/* ---------- Variant 2: peek and lift ---------- */
+:is(
+    .book-stage--peek:hover,
+    .book-hover:hover .book-stage--peek,
+    .book-stage--peek:focus-within
+  )
+  .book {
+  transform: rotate(-2deg) translateY(-8px);
+}
+
+:is(
+    .book-stage--peek:hover,
+    .book-hover:hover .book-stage--peek,
+    .book-stage--peek:focus-within
+  )
+  .book-pages {
+  transform: translateX(5px);
+}
+
+:is(
+    .book-stage--peek:hover,
+    .book-hover:hover .book-stage--peek,
+    .book-stage--peek:focus-within
+  )
+  .book-shadow {
+  transform: translate(-14px, 20px) scale(1.06);
+  filter: blur(14px);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .book-shadow,
+  .book-pages,
+  .book-pages::after,
+  .book-cover {
+    transition: none;
+  }
+}
+
+.book-pages {
+  position: absolute;
+  inset: 3px 0 3px 3px;
+  border-radius: 2px 6px 6px 2px;
+  background: #fafafa;
+  box-shadow: inset 8px 0 10px -6px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  padding: calc(var(--book-w) * 0.12) calc(var(--book-w) * 0.1);
+  transition: transform 0.55s var(--ease);
+}
+
+.book-pages__block {
+  margin-bottom: calc(var(--book-w) * 0.1);
+}
+
+/* Heading bar */
+.book-pages b {
+  display: block;
+  height: max(3px, calc(var(--book-w) * 0.04));
+  margin-bottom: calc(var(--book-w) * 0.06);
+  border-radius: 3px;
+  background: #e2e2e2;
+}
+
+/* Paragraph lines */
+.book-pages i {
+  display: block;
+  height: max(2px, calc(var(--book-w) * 0.026));
+  margin-bottom: calc(var(--book-w) * 0.04);
+  border-radius: 3px;
+  background: #b4b4b4;
+}
+
+.book-pages b,
+.book-pages i {
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-pages b,
+  .book-pages i { animation: none; }
+}

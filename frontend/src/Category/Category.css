@@ -1,0 +1,49 @@
+.category_page {
+  padding: 60px;
+}
+
+.category_page > header > h1 {
+  margin: 0px 0 0px 0;
+  color: var(--dark-primary);
+  font-family: "Fraunces", serif;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+#category_solo_page {
+  margin: 15px 0px 10px 0px;
+}
+
+.category_page > header > p {
+  font-size: 14px;
+  margin: 0;
+  width: 50%;
+  padding: 0px 0px 20px 0px;
+}
+
+.category_page > header > span {
+  margin: 0px auto 0 0;
+  padding: 6px 10px;
+  background-color: var(--Secondary);
+  color: white;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.category_page > .topbooks__grid {
+  margin-top: 30px;
+}
+
+.category_page > header > a {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 550;
+  transition: all 0.2s ease;
+}
+
+.category_page > header > a:hover {
+  transform: translateX(-4px);
+}

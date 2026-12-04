@@ -1,0 +1,210 @@
+.navbar {
+  --nav-dark: #030164;
+  --nav-primary: #011a90;
+  display: grid;
+  grid-template-columns: 1fr 300px 1fr;
+  align-items: start;
+  padding: 0 24px;
+  color: #fff;
+  background-color: #030164;
+  border-radius: 30px 30px 0px 0px;
+}
+
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 22px;
+}
+
+.nav-actions {
+  justify-content: flex-end;
+}
+
+.nav-links a,
+.pill {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 12px;
+  color: var(--nav-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  background: #ffffff;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover,
+.pill:hover {
+  background: #ff4000;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Notch */
+.nav-logo {
+  position: relative;
+  display: block;
+  width: 300px;
+  height: 70px;
+  text-decoration: none;
+}
+
+.nav-logo > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nav-logo path {
+  fill: #ffffff;
+  background-color: #ffffff;
+}
+
+.logo-content {
+  position: relative;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--nav-dark);
+}
+
+.logo-content img {
+  height: 45px;
+  width: auto;
+  display: block;
+}
+
+.logo-content span {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-family: "Fraunces", serif;
+}
+
+/* Get a Quote button */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 5px 5px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: white;
+  color: var(--nav-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cta .arrow {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--nav-primary);
+  color: white;
+}
+
+.arrow > span {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  height: 15px;
+  width: 15px;
+  font-size: 10px;
+  border-radius: 50%;
+  background-color: red;
+  color: white;
+}
+
+.cta:hover {
+  background: var(--Secondary);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.nav-links a:focus-visible,
+.pill:focus-visible,
+.cta:focus-visible,
+.menu:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Menu icon (mobile) */
+.menu {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  align-items: center;
+}
+
+.menu i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+@media (max-width: 860px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    padding: 0 16px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-logo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 200px;
+  }
+  .nav-actions {
+    grid-column: 2;
+  }
+  .pill {
+    display: none;
+  }
+  .menu {
+    display: flex;
+  }
+}
+
+/* ---- Hero frame this navbar sits in (example) ---- */
+.hero {
+  padding: 28px clamp(16px, 5vw, 48px);
+  border-radius: 12px;
+  background: var(
+    --hero-bg,
+    linear-gradient(135deg, #cdbfd8, #6f5fa8 55%, #1f06ac)
+  );
+}
+
+.window {
+  position: relative;
+  min-height: 460px;
+  border: 3px solid #fff;
+  border-radius: 36px;
+  overflow: hidden;
+}
