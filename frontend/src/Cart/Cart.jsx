@@ -4,6 +4,7 @@ import { useCart } from "../context/CartContext";
 import { slugify } from "../utils/slugify.js";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 const loadRazorpay = () => {
   return new Promise((resolve) => {
@@ -17,8 +18,13 @@ const loadRazorpay = () => {
 
 const Cart = () => {
   const navigate = useNavigate();
-  const { cartData, removeFromCart, increaseQuantity, decreaseQuantity } =
-    useCart();
+  const {
+    cartData,
+    removeFromCart,
+    increaseQuantity,
+    decreaseQuantity,
+    clearCart,
+  } = useCart();
   const subtotal = cartData.reduce(
     (total, item) => total + (Number(item.price) || 0) * item.quantity,
     0,
@@ -80,16 +86,15 @@ const Cart = () => {
               paymentResponse,
             );
             console.log("Payment Verified:", verifyResponse.data);
-            alert("Payment successful!");
-            // Redirect after successful payment
-            // navigate("/order-success");
+            clearCart();
+            navigate("/Payment_Success");
           } catch (error) {
             console.error(
               "Verification Error:",
               error.response?.data || error.message,
             );
 
-            alert("Payment verification failed.");
+            toast.error("Payment verification failed");
           }
         },
         theme: {
@@ -99,10 +104,12 @@ const Cart = () => {
 
       const razorpay = new window.Razorpay(options);
       razorpay.on("payment.failed", (response) => {
+        toast.error("Payment Failed");
         console.error("Payment Failed:", response.error);
       });
       razorpay.open();
     } catch (error) {
+      toast.error("Checkout Error");
       console.error("Checkout Error:", error.response?.data || error.message);
     }
   };

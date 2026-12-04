@@ -10,10 +10,24 @@ import Layout from "./Layout.jsx";
 import EbookDetail from "./EbookDetail/EbookDetail.jsx";
 import Category from "./Category/Category.jsx";
 import CategoryProducts from "./Category/CategoryProducts/CategoryProducts.jsx";
+import Success from "./Success/Success.jsx";
+
+import { Toaster } from "react-hot-toast";
 
 function App() {
   return (
     <BrowserRouter>
+      <Toaster
+        position="top-right"
+        reverseOrder={false}
+        toastOptions={{
+          duration: 3000,
+          style: {
+            fontSize: "13px",
+            fontFamily: "poppins",
+          },
+        }}
+      />
       <Routes>
         {/* Customer Layout */}
         <Route element={<Layout />}>
@@ -29,6 +43,9 @@ function App() {
 
         {/* Admin Dashboard Layout */}
         <Route path="/dashboard" element={<Dashboard />} />
+
+        {/* Payment success page */}
+        <Route path="/payment_success" element={<Success />} />
       </Routes>
     </BrowserRouter>
   );

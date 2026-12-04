@@ -291,7 +291,8 @@
 }
 
 .book_about_section > p {
-  font-size: 16px;
+  font-size: 14px;
+  text-align: justify;
 }
 
 @media (max-width: 760px) {

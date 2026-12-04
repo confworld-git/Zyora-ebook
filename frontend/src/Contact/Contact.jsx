@@ -1,5 +1,7 @@
 import "./Contact.css";
 import axios from "axios";
+import toast from "react-hot-toast";
+
 const SUPPORT_EMAIL = "support@zyoraecom.in";
 
 function Contact() {
@@ -17,14 +19,10 @@ function Contact() {
         `${import.meta.env.VITE_API_URL}/api/contact/submit`,
         data,
       );
-      alert(response.data.message);
+      toast.success("Message submitted successfully!");
       event.target.reset();
     } catch (error) {
-      console.error("Contact form error:", error);
-      alert(
-        error.response?.data?.message ||
-          "Something went wrong. Please try again.",
-      );
+      toast.error("Something went wrong. Please try again.");
     }
   };
 
