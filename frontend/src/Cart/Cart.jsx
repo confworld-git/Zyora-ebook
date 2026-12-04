@@ -3,6 +3,17 @@ import BookCover from "../Home/BookCover/BookCover";
 import { useCart } from "../context/CartContext";
 import { slugify } from "../utils/slugify.js";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+const loadRazorpay = () => {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -12,6 +23,89 @@ const Cart = () => {
     (total, item) => total + (Number(item.price) || 0) * item.quantity,
     0,
   );
+
+  const paymentCheckout = async () => {
+    if (cartData.length === 0) return;
+
+    try {
+      // Load Razorpay SDK
+      const loaded = await loadRazorpay();
+
+      if (!loaded) {
+        alert("Unable to load Razorpay.");
+        return;
+      }
+
+      const randomNumber = Math.floor(Math.random() * 900) + 100;
+      const orderID = `ZYA_EBK_ORD_${randomNumber}`;
+
+      const checkoutData = {
+        items: cartData.map((item) => ({
+          productId: item._id,
+          title: item.title,
+          author: item.author,
+          price: Number(item.price) || 0,
+          compareAtPrice: Number(item.compareAtPrice) || 0,
+          quantity: item.quantity,
+          total: (Number(item.price) || 0) * item.quantity,
+          coverImage: item.coverImage,
+        })),
+        orderID,
+        subtotal,
+        totalItems: cartData.reduce((total, item) => total + item.quantity, 0),
+        totalProducts: cartData.length,
+      };
+
+      // Create order on backend
+      const response = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/order`,
+        checkoutData,
+      );
+
+      const { razorpayOrder, key } = response.data;
+
+      // Razorpay checkout configuration
+      const options = {
+        key,
+        amount: razorpayOrder.amount,
+        currency: razorpayOrder.currency,
+        name: "ZYORA eLibrary",
+        description: "eBook Purchase",
+        order_id: razorpayOrder.id,
+
+        handler: async (paymentResponse) => {
+          try {
+            const verifyResponse = await axios.post(
+              `${import.meta.env.VITE_API_URL}/api/order/verify`,
+              paymentResponse,
+            );
+            console.log("Payment Verified:", verifyResponse.data);
+            alert("Payment successful!");
+            // Redirect after successful payment
+            // navigate("/order-success");
+          } catch (error) {
+            console.error(
+              "Verification Error:",
+              error.response?.data || error.message,
+            );
+
+            alert("Payment verification failed.");
+          }
+        },
+        theme: {
+          color: "#030164",
+        },
+      };
+
+      const razorpay = new window.Razorpay(options);
+      razorpay.on("payment.failed", (response) => {
+        console.error("Payment Failed:", response.error);
+      });
+      razorpay.open();
+    } catch (error) {
+      console.error("Checkout Error:", error.response?.data || error.message);
+    }
+  };
 
   return (
     <div className="cart">
@@ -126,7 +220,7 @@ const Cart = () => {
                 Taxes and discounts are calculated at checkout. Download links
                 are available after payment.
               </span>
-              <button>Checkout</button>
+              <button onClick={() => paymentCheckout()}>Checkout</button>
             </div>
           </>
         )}

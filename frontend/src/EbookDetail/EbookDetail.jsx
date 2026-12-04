@@ -160,6 +160,10 @@ const EbookDetail = () => {
               Buy now
             </button>
           </div>
+          <div className="book_about_section">
+            <h1>About this ebook</h1>
+            <p dangerouslySetInnerHTML={{ __html: book.descriptionHtml }} />
+          </div>
         </div>
       </section>
       {/* <div>
