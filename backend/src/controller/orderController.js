@@ -1,6 +1,8 @@
 import Checkout from "../models/order.js";
 import razorpay from "../config/razorpay.js";
 import crypto from "node:crypto";
+import { generateDownloadLinks } from "../utils/download.js";
+import { sendOrderEmail } from "../utils/sendOrderEmail.js";
 
 const createPaymentReceipt = (order, message) => ({
   success: true,
@@ -129,9 +131,18 @@ export const verifyPayment = async (req, res) => {
 
     await order.save();
 
+    const downloads = await generateDownloadLinks(order);
+
+    try {
+      await sendOrderEmail(order, downloads);
+    } catch (emailError) {
+      console.error("Order Email Error:", emailError);
+    }
+
     return res.json({
       ...createPaymentReceipt(order, "Payment verified successfully"),
       paymentId: razorpay_payment_id,
+      downloads,
     });
   } catch (error) {
     console.error("Payment Verification Error:", error);

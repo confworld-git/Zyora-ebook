@@ -101,6 +101,20 @@ const checkoutSchema = new mongoose.Schema(
       enum: ["pending", "completed", "cancelled"],
       default: "pending",
     },
+    downloadTokenHash: {
+      type: String,
+      default: null,
+    },
+
+    downloadTokenExpiresAt: {
+      type: Date,
+      default: null,
+    },
+
+    downloadCount: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,
