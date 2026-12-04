@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import "./Landingpage.css";
 import { useProducts } from "../../context/ProductContext";
 import { useNavigate } from "react-router-dom";
+import { slugify } from "../../utils/slugify.js";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -61,9 +62,7 @@ const Landingpage = () => {
   return (
     <div className="landing_page">
       <div className="home_content">
-        <h1>
-          Endless Reading Through One Digital Library
-        </h1>
+        <h1>Endless Reading Through One Digital Library</h1>
         <p>
           Your next favourite book is waiting. Explore a world of ebooks, enjoy
           instant access, and carry your library wherever you go.
@@ -106,7 +105,8 @@ const Landingpage = () => {
                 key={book._id || book.handle}
                 type="button"
                 className={`fan_book ${isVisible ? `pos-${pos}` : "pos-hidden"}`}
-                onClick={() => setActive(index)}
+                // onClick={() => setActive(index)}
+                onClick={() => navigate(`/Ebooks/${slugify(book.title)}`)}
                 aria-label={`Show ${title}`}
                 aria-hidden={!isVisible}
                 tabIndex={isVisible ? 0 : -1}

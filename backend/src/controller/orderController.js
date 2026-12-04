@@ -153,3 +153,21 @@ export const verifyPayment = async (req, res) => {
     });
   }
 };
+
+export const getOrderData = async (req, res) => {
+  try {
+    const orderData = await Checkout.find().sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      data: orderData,
+    });
+  } catch (error) {
+    console.error("Get Order Data Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch order data",
+    });
+  }
+};

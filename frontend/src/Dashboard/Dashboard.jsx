@@ -3,14 +3,14 @@ import ContactData from "./contactData/ContactData";
 import AddProduct from "./addProduct/addProduct";
 import ProductData from "./productData/productData";
 import { useEffect, useState } from "react";
-import Setting from "./setting/Setting";
+import Orders from "./orders/Orders";
 
 const navigationItems = [
   { id: "overview", label: "Overview" },
   { id: "contacts", label: "Contacts" },
   { id: "products", label: "E-Books" },
   { id: "addebook", label: "Add E-Book" },
-  { id: "settings", label: "Settings" },
+  { id: "orders", label: "Orders" },
 ];
 
 const DashboardOverview = ({ onNavigate }) => (
@@ -69,7 +69,7 @@ const Dashboard = () => {
           <ProductData onNavigate={setActivePage} />
         )}
         {activePage === "addebook" && <AddProduct />}
-        {activePage === "settings" && <Setting />}
+        {activePage === "orders" && <Orders />}
       </section>
     </div>
   );
