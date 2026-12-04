@@ -1,37 +1,325 @@
 .success_page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #f2f2f4;
-  height: 100vh;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  box-sizing: border-box;
+  place-items: center;
+  overflow: hidden;
+  padding: 48px 20px;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255, 196, 0, 0.13), transparent 30%),
+    radial-gradient(ellipse at 90% 92%, rgba(255, 64, 0, 0.1), transparent 32%),
+    #f7f7fb;
+}
+
+.success_decor {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(3, 1, 100, 0.08);
+  border-radius: 50%;
+  animation: success-float 7s ease-in-out infinite;
+}
+
+.success_decor_one {
+  top: -105px;
+  left: -90px;
+  width: 310px;
+  height: 310px;
+}
+
+.success_decor_two {
+  right: -120px;
+  bottom: -155px;
+  width: 410px;
+  height: 410px;
+  animation-delay: -3s;
 }
 
 .success_card {
-  background-color: white;
-  border-radius: 20px;
-  padding: 30px;
+  width: min(100%, 590px);
   box-sizing: border-box;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid rgba(3, 1, 100, 0.07);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 70px rgba(23, 20, 63, 0.12);
+  animation: success-enter 650ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
 }
 
 .success_top {
-  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  text-align: center;
 }
 
-.success_top > div {
-  background-color: green;
-  color: white;
+.success_icon {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+  place-items: center;
   border-radius: 50%;
+  background: #e7f8ef;
+  color: #15834a;
+  animation: success-pop 550ms 180ms cubic-bezier(0.2, 0.8, 0.3, 1.4) both;
+}
+
+.success_eyebrow,
+.success_receipt_label {
+  margin: 0;
+  color: #16834b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.success_top h1 {
+  margin: 10px 0 8px;
+  color: var(--text-h);
+  font-size: clamp(30px, 6vw, 40px);
+  line-height: 1.15;
+}
+
+.success_message {
+  max-width: 410px;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.success_receipt {
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid #eeedf4;
+  border-radius: 18px;
+  background: #fbfbfd;
+  animation: success-enter 650ms 120ms both;
+}
+
+.success_receipt_heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eae9f0;
+}
+
+.success_receipt_label {
+  color: #77748f;
+  font-size: 9px;
+}
+
+.success_receipt_heading h2 {
+  margin: 5px 0 0;
+  color: var(--text-h);
+  font-size: 19px;
+}
+
+.success_paid_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #e7f8ef;
+  color: #137744;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.success_paid_badge span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.success_details {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 18px 0 0;
+}
+
+.success_details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.success_details dt {
+  color: #77748f;
+  font-size: 13px;
+}
+
+.success_details dd {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.success_details .success_total {
+  margin-top: 2px;
+  padding-top: 14px;
+  border-top: 1px dashed #dedde8;
+}
+
+.success_total dt,
+.success_total dd {
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+.success_total dd {
+  color: var(--dark-primary);
+  font-size: 17px;
+}
+
+.success_items {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #eae9f0;
+  list-style: none;
+}
+
+.success_items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.success_items li span:last-child {
+  flex: 0 0 auto;
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.success_support {
+  margin: 22px 0 0;
+  color: var(--text);
+  font-size: 12px;
+  text-align: center;
+}
+
+.success_support a {
+  color: var(--dark-primary);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.success_actions {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 10px;
+  gap: 20px;
+  margin-top: 24px;
 }
 
-.success_top > h1 {
-  font-size: 24px;
+.success_primary_action,
+.success_secondary_action {
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
 }
+
+.success_primary_action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--dark-primary);
+  color: #fff;
+}
+
+.success_primary_action:hover {
+  background: var(--Secondary);
+  transform: translateY(-2px);
+}
+
+.success_primary_action span {
+  font-size: 17px;
+  line-height: 0.8;
+}
+
+.success_secondary_action {
+  color: var(--text);
+}
+
+.success_secondary_action:hover {
+  color: var(--dark-primary);
+}
+
+.success_primary_action:focus-visible,
+.success_secondary_action:focus-visible,
+.success_support a:focus-visible {
+  outline: 2px solid var(--Secondary);
+  outline-offset: 4px;
+}
+
+@keyframes success-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes success-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes success-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (max-width: 520px) {
+  .success_page {
+    padding: 24px 14px;
+  }
+
+  .success_card {
+    border-radius: 22px;
+  }
+
+  .success_receipt {
+    padding: 18px;
+  }
+
+  .success_details > div {
+    gap: 10px;
+  }
+}
+

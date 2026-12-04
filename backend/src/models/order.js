@@ -38,8 +38,27 @@ const checkoutSchema = new mongoose.Schema(
           type: String,
           default: "",
         },
+        fileKey: {
+          type: String,
+          default: "",
+        },
       },
     ],
+
+    name: {
+      type: String,
+      required: true,
+    },
+
+    email: {
+      type: String,
+      required: true,
+    },
+
+    number: {
+      type: String,
+      required: true,
+    },
 
     orderID: {
       type: String,
@@ -68,6 +87,11 @@ const checkoutSchema = new mongoose.Schema(
     },
 
     razorpayOrderId: {
+      type: String,
+      default: null,
+    },
+
+    paymentId: {
       type: String,
       default: null,
     },

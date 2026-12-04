@@ -5,6 +5,9 @@ import { slugify } from "../utils/slugify.js";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useState } from "react";
+import "react-phone-number-input/style.css";
+import PhoneInput from "react-phone-number-input";
 
 const loadRazorpay = () => {
   return new Promise((resolve) => {
@@ -18,6 +21,9 @@ const loadRazorpay = () => {
 
 const Cart = () => {
   const navigate = useNavigate();
+  const [name, setName] = useState();
+  const [email, setEmail] = useState();
+  const [number, setNumber] = useState();
   const {
     cartData,
     removeFromCart,
@@ -55,7 +61,11 @@ const Cart = () => {
           quantity: item.quantity,
           total: (Number(item.price) || 0) * item.quantity,
           coverImage: item.coverImage,
+          fileKey: item.fileKey,
         })),
+        name,
+        email,
+        number,
         orderID,
         subtotal,
         totalItems: cartData.reduce((total, item) => total + item.quantity, 0),
@@ -75,7 +85,7 @@ const Cart = () => {
         key,
         amount: razorpayOrder.amount,
         currency: razorpayOrder.currency,
-        name: "ZYORA eLibrary",
+        name: "ZYORA E-Books",
         description: "eBook Purchase",
         order_id: razorpayOrder.id,
 
@@ -86,8 +96,38 @@ const Cart = () => {
               paymentResponse,
             );
             console.log("Payment Verified:", verifyResponse.data);
+            const verifiedOrder = verifyResponse.data?.order;
+
+            if (
+              !verifyResponse.data?.success ||
+              !verifiedOrder ||
+              !Array.isArray(verifiedOrder.items) ||
+              !Number.isFinite(verifiedOrder.subtotal) ||
+              !Number.isFinite(verifiedOrder.totalItems)
+            ) {
+              throw new Error(
+                "Payment verification response is missing order details.",
+              );
+            }
+
             clearCart();
-            navigate("/Payment_Success");
+            navigate("/payment_success", {
+              state: {
+                order: {
+                  orderID: verifyResponse.data.orderID,
+                  paymentId:
+                    verifyResponse.data.paymentId ||
+                    paymentResponse.razorpay_payment_id,
+                  amount: verifiedOrder.subtotal,
+                  currency: verifiedOrder.currency || razorpayOrder.currency,
+                  totalItems: verifiedOrder.totalItems,
+                  items: verifiedOrder.items.map(({ title, quantity }) => ({
+                    title,
+                    quantity,
+                  })),
+                },
+              },
+            });
           } catch (error) {
             console.error(
               "Verification Error:",
@@ -133,12 +173,11 @@ const Cart = () => {
             <div className="cart_product">
               {cartData.map((data, index) => {
                 return (
-                  <section
-                    onClick={() => navigate(`/Ebooks/${slugify(data.title)}`)}
-                    key={data._id || index}
-                    className="cart_list_data"
-                  >
-                    <div>
+                  <section key={data._id || index} className="cart_list_data">
+                    <div
+                      style={{ cursor: "pointer" }}
+                      onClick={() => navigate(`/Ebooks/${slugify(data.title)}`)}
+                    >
                       <BookCover
                         src={`http://localhost:5000${data.coverImage}`}
                         rotate={0}
@@ -219,6 +258,43 @@ const Cart = () => {
               })}
             </div>
             <div className="checkout">
+              <h1>Let us know you 🫰🏻</h1>
+              <form>
+                <div>
+                  <span>Name *</span>
+                  <input
+                    type="text"
+                    required
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Enter your name"
+                  />
+                </div>
+                <div>
+                  <span>Email *</span>
+                  <input
+                    type="text"
+                    required
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email id"
+                  />
+                </div>
+                <div>
+                  <span>Whatsapp number / Viber number *</span>
+                  <PhoneInput
+                    defaultCountry="US"
+                    placeholder="Enter phone whatsapp number / viber number"
+                    required
+                    value={number}
+                    onChange={setNumber}
+                  />
+                  {/* <input
+                    type="text"
+                    required
+                    onChange={(e) => setNumber(e.target.value)}
+                    placeholder="eg: +1 012-555-0123"
+                  /> */}
+                </div>
+              </form>
               <h1>Order summary</h1>
               <p>
                 Subtotal <strong>${subtotal.toFixed(2)}</strong>

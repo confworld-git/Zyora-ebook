@@ -1,15 +1,26 @@
-
 import Checkout from "../models/order.js";
 import razorpay from "../config/razorpay.js";
 import crypto from "node:crypto";
 
+const createPaymentReceipt = (order, message) => ({
+  success: true,
+  message,
+  orderID: order.orderID,
+  paymentId: order.paymentId || null,
+  order: {
+    orderID: order.orderID,
+    subtotal: order.subtotal,
+    totalItems: order.totalItems,
+    currency: "USD",
+    items: order.items.map(({ title, quantity }) => ({ title, quantity })),
+  },
+});
+
 export const createOrder = async (req, res) => {
   try {
     const orderData = req.body;
-
-    const amount = Math.round(
-      Number(orderData.subtotal) * 100
-    );
+    console.log(orderData);
+    const amount = Math.round(Number(orderData.subtotal) * 100);
 
     const orderID = orderData.orderID;
 
@@ -39,7 +50,6 @@ export const createOrder = async (req, res) => {
       razorpayOrder,
       key: process.env.RAZORPAY_KEY_ID,
     });
-
   } catch (error) {
     console.error("Create Order Error:", error);
 
@@ -50,20 +60,12 @@ export const createOrder = async (req, res) => {
   }
 };
 
-
 export const verifyPayment = async (req, res) => {
   try {
-    const {
-      razorpay_payment_id,
-      razorpay_order_id,
-      razorpay_signature,
-    } = req.body;
+    const { razorpay_payment_id, razorpay_order_id, razorpay_signature } =
+      req.body;
 
-    if (
-      !razorpay_payment_id ||
-      !razorpay_order_id ||
-      !razorpay_signature
-    ) {
+    if (!razorpay_payment_id || !razorpay_order_id || !razorpay_signature) {
       return res.status(400).json({
         success: false,
         message: "Missing payment details",
@@ -81,40 +83,23 @@ export const verifyPayment = async (req, res) => {
     }
 
     if (order.paymentStatus === "paid") {
-      return res.json({
-        success: true,
-        message: "Payment already verified",
-      });
+      return res.json(createPaymentReceipt(order, "Payment already verified"));
     }
 
     // Generate payment signature
     const generatedSignature = crypto
-      .createHmac(
-        "sha256",
-        process.env.RAZORPAY_KEY_SECRET
-      )
-      .update(
-        `${order.razorpayOrderId}|${razorpay_payment_id}`
-      )
+      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+      .update(`${order.razorpayOrderId}|${razorpay_payment_id}`)
       .digest("hex");
 
-    const signatureBuffer = Buffer.from(
-      generatedSignature,
-      "hex"
-    );
+    const signatureBuffer = Buffer.from(generatedSignature, "hex");
 
-    const receivedBuffer = Buffer.from(
-      razorpay_signature,
-      "hex"
-    );
+    const receivedBuffer = Buffer.from(razorpay_signature, "hex");
 
     // Verify signature
     if (
       signatureBuffer.length !== receivedBuffer.length ||
-      !crypto.timingSafeEqual(
-        signatureBuffer,
-        receivedBuffer
-      )
+      !crypto.timingSafeEqual(signatureBuffer, receivedBuffer)
     ) {
       return res.status(400).json({
         success: false,
@@ -123,9 +108,7 @@ export const verifyPayment = async (req, res) => {
     }
 
     // Fetch payment from Razorpay
-    const payment = await razorpay.payments.fetch(
-      razorpay_payment_id
-    );
+    const payment = await razorpay.payments.fetch(razorpay_payment_id);
 
     if (
       payment.order_id !== order.razorpayOrderId ||
@@ -147,11 +130,9 @@ export const verifyPayment = async (req, res) => {
     await order.save();
 
     return res.json({
-      success: true,
-      message: "Payment verified successfully",
-      orderID: order.orderID,
+      ...createPaymentReceipt(order, "Payment verified successfully"),
+      paymentId: razorpay_payment_id,
     });
-
   } catch (error) {
     console.error("Payment Verification Error:", error);
 
