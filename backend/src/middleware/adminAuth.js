@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import Admin from "../models/Admin.js";
+import AdminLoginHistory from "../models/AdminLoginHistory.js";
 
 const adminAuth = async (req, res, next) => {
   try {
@@ -31,6 +32,14 @@ const adminAuth = async (req, res, next) => {
       !admin ||
       admin.sessionVersion !== decoded.sessionVersion
     ) {
+      await AdminLoginHistory.updateMany(
+        { adminId: decoded.id, status: "active" },
+        {
+          status: "invalidated",
+          logoutAt: new Date(),
+        }
+      );
+
       return res.status(401).json({
         success: false,
         message: "Admin session expired",
@@ -42,6 +51,23 @@ const adminAuth = async (req, res, next) => {
     next();
 
   } catch (error) {
+    if (error.name === "TokenExpiredError") {
+      const expiredToken = req.cookies?.adminToken;
+      const decoded = expiredToken
+        ? jwt.decode(expiredToken)
+        : null;
+
+      if (decoded?.id) {
+        await AdminLoginHistory.updateMany(
+          { adminId: decoded.id, status: "active" },
+          {
+            status: "expired",
+            logoutAt: new Date(),
+          }
+        );
+      }
+    }
+
     return res.status(401).json({
       success: false,
       message: "Invalid or expired admin session",

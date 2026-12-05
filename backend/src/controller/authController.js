@@ -1,6 +1,33 @@
 import Admin from "../models/Admin.js";
+import AdminLoginHistory from "../models/AdminLoginHistory.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+
+const getRequestDetails = (req) => {
+  const forwardedFor = req.headers["x-forwarded-for"];
+  const ipAddress =
+    typeof forwardedFor === "string"
+      ? forwardedFor.split(",")[0].trim()
+      : req.ip || "Unknown";
+  const location = {
+    country:
+      req.headers["x-vercel-ip-country"] ||
+      req.headers["cf-ipcountry"] ||
+      "Unknown",
+    region:
+      req.headers["x-vercel-ip-country-region"] ||
+      req.headers["cf-region"] ||
+      "Unknown",
+    city:
+      req.headers["x-vercel-ip-city"] || req.headers["cf-ipcity"] || "Unknown",
+  };
+
+  return {
+    ipAddress: ipAddress || "Unknown",
+    location,
+    userAgent: req.get("user-agent") || "Unknown",
+  };
+};
 
 // ADMIN LOGIN
 export const adminLogin = async (req, res) => {
@@ -30,10 +57,7 @@ export const adminLogin = async (req, res) => {
       });
     }
 
-    const isMatch = await bcrypt.compare(
-      password,
-      admin.passwordHash
-    );
+    const isMatch = await bcrypt.compare(password, admin.passwordHash);
 
     if (!isMatch) {
       return res.status(401).json({
@@ -49,7 +73,7 @@ export const adminLogin = async (req, res) => {
         sessionVersion: admin.sessionVersion,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1d" }
+      { expiresIn: "1d" },
     );
 
     res.cookie("adminToken", token, {
@@ -60,11 +84,20 @@ export const adminLogin = async (req, res) => {
       path: "/",
     });
 
+    const { ipAddress, location, userAgent } = getRequestDetails(req);
+    await AdminLoginHistory.create({
+      adminId: admin._id,
+      email: admin.email,
+      ipAddress,
+      location,
+      userAgent,
+      status: "active",
+    });
+
     return res.status(200).json({
       success: true,
       message: "Login successful",
     });
-
   } catch (error) {
     console.error("Admin Login Error:", error);
 
@@ -74,7 +107,6 @@ export const adminLogin = async (req, res) => {
     });
   }
 };
-
 
 // VERIFY ADMIN SESSION
 export const verifyAdminLogin = async (req, res) => {
@@ -88,10 +120,23 @@ export const verifyAdminLogin = async (req, res) => {
   });
 };
 
-
 // ADMIN LOGOUT
 export const adminLogout = async (req, res) => {
   try {
+    const token = req.cookies?.adminToken;
+    const decoded = token ? jwt.decode(token) : null;
+
+    if (decoded?.id) {
+      await AdminLoginHistory.findOneAndUpdate(
+        { adminId: decoded.id, status: "active" },
+        {
+          status: "logged_out",
+          logoutAt: new Date(),
+        },
+        { sort: { loginAt: -1 } },
+      );
+    }
+
     res.clearCookie("adminToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -103,7 +148,6 @@ export const adminLogout = async (req, res) => {
       success: true,
       message: "Logout successful",
     });
-
   } catch (error) {
     console.error("Admin Logout Error:", error);
 
@@ -121,11 +165,18 @@ export const invalidateAdminSessions = async (req, res) => {
       $inc: { sessionVersion: 1 },
     });
 
+    await AdminLoginHistory.updateMany(
+      { adminId: req.admin._id, status: "active" },
+      {
+        status: "invalidated",
+        logoutAt: new Date(),
+      },
+    );
+
     return res.status(200).json({
       success: true,
       message: "All admin sessions have been invalidated",
     });
-
   } catch (error) {
     console.error("Session Invalidation Error:", error);
 
