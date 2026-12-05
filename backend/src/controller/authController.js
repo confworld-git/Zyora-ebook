@@ -113,3 +113,25 @@ export const adminLogout = async (req, res) => {
     });
   }
 };
+
+// INVALIDATE ALL ADMIN SESSIONS
+export const invalidateAdminSessions = async (req, res) => {
+  try {
+    await Admin.findByIdAndUpdate(req.admin._id, {
+      $inc: { sessionVersion: 1 },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "All admin sessions have been invalidated",
+    });
+
+  } catch (error) {
+    console.error("Session Invalidation Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to invalidate admin sessions",
+    });
+  }
+};
