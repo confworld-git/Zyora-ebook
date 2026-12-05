@@ -11,6 +11,7 @@ import EbookDetail from "./EbookDetail/EbookDetail.jsx";
 import Category from "./Category/Category.jsx";
 import CategoryProducts from "./Category/CategoryProducts/CategoryProducts.jsx";
 import Success from "./Success/Success.jsx";
+import Login from "./Login/Login.jsx";
 
 import { Toaster } from "react-hot-toast";
 
@@ -43,6 +44,7 @@ function App() {
 
         {/* Admin Dashboard Layout */}
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/Login" element={<Login />} />
 
         {/* Payment success page */}
         <Route path="/payment_success" element={<Success />} />
