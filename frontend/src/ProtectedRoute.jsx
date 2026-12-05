@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import axios from "axios";
@@ -15,7 +14,7 @@ const ProtectedRoute = () => {
           `${import.meta.env.VITE_API_URL}/api/admin/verify`,
           {
             withCredentials: true,
-          }
+          },
         );
 
         if (active) {
@@ -24,7 +23,7 @@ const ProtectedRoute = () => {
       } catch (error) {
         console.error(
           "Admin Verification Error:",
-          error.response?.data || error.message
+          error.response?.data || error.message,
         );
 
         if (active) {
@@ -35,8 +34,11 @@ const ProtectedRoute = () => {
 
     verifyAdmin();
 
+    const interval = setInterval(verifyAdmin, 15 * 60 * 1000);
+
     return () => {
       active = false;
+      clearInterval(interval);
     };
   }, []);
 
@@ -44,11 +46,7 @@ const ProtectedRoute = () => {
     return <div>Verifying admin session...</div>;
   }
 
-  return isAuthenticated ? (
-    <Outlet />
-  ) : (
-    <Navigate to="/login" replace />
-  );
+  return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;
 };
 
 export default ProtectedRoute;

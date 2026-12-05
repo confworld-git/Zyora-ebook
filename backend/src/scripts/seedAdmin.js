@@ -1,38 +1,85 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
-import { validateAuthConfig } from "../config/auth.js";
 import Admin from "../models/admin.js";
+
+const isValidEmail = (email) =>
+  typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 const seedAdmin = async () => {
   const email =
     typeof process.env.ADMIN_EMAIL === "string"
       ? process.env.ADMIN_EMAIL.trim().toLowerCase()
       : "";
-  const password = process.env.ADMIN_PASSWORD || "";
+  const password =
+    typeof process.env.ADMIN_PASSWORD === "string"
+      ? process.env.ADMIN_PASSWORD
+      : "";
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isValidEmail(email)) {
     throw new Error("Set ADMIN_EMAIL to a valid email address.");
   }
+
+  if (!password) {
+    throw new Error("Set ADMIN_PASSWORD.");
+  }
+
   if (Buffer.byteLength(password, "utf8") > 72) {
     throw new Error("ADMIN_PASSWORD must not exceed 72 UTF-8 bytes.");
   }
+
   if (!process.env.MONGO_URI) {
-    throw new Error("MONGO_URI must be configured to seed the admin.");
+    throw new Error("Set MONGO_URI.");
   }
-  validateAuthConfig();
 
   await mongoose.connect(process.env.MONGO_URI);
 
-  const existingAdmin = await Admin.exists({ email });
-  if (existingAdmin) {
-    console.log("Admin account already exists; no changes were made.");
+  const existingAdmin = await Admin.findOne().select("+passwordHash");
+
+  if (!existingAdmin) {
+    const passwordHash = await bcrypt.hash(password, 12);
+
+    await Admin.create({
+      email,
+      passwordHash,
+      sessionVersion: 0,
+    });
+
+    console.log("Created the admin account.");
     return;
   }
 
-  const passwordHash = await bcrypt.hash(password, 12);
-  await Admin.create({ email, passwordHash });
-  console.log(`Created admin account for ${email}.`);
+  const emailChanged = existingAdmin.email !== email;
+  const passwordChanged = !(await bcrypt.compare(
+    password,
+    existingAdmin.passwordHash,
+  ));
+
+  if (!emailChanged && !passwordChanged) {
+    console.log("Admin credentials are already up to date.");
+    return;
+  }
+
+  const passwordHash = passwordChanged
+    ? await bcrypt.hash(password, 12)
+    : existingAdmin.passwordHash;
+
+  const update = {
+    $set: {
+      email,
+      passwordHash,
+    },
+  };
+
+  if (emailChanged || passwordChanged) {
+    update.$inc = { sessionVersion: 1 };
+  }
+
+  await Admin.findByIdAndUpdate(existingAdmin._id, update);
+
+  console.log(
+    "Updated the admin credentials and invalidated existing admin sessions.",
+  );
 };
 
 try {
