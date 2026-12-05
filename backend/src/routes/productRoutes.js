@@ -12,10 +12,6 @@ import {
   getProducts,
   updateProduct,
 } from "../controller/productController.js";
-import {
-  requireAdmin,
-  requireTrustedOrigin,
-} from "../middleware/adminAuth.js";
 
 const router = express.Router();
 const uploadsDirectory = fileURLToPath(
@@ -33,7 +29,10 @@ const storage = multer.diskStorage({
     );
   },
   filename(req, file, callback) {
-    callback(null, `${randomUUID()}${path.extname(file.originalname).toLowerCase()}`);
+    callback(
+      null,
+      `${randomUUID()}${path.extname(file.originalname).toLowerCase()}`,
+    );
   },
 });
 
@@ -60,9 +59,7 @@ const fileFilter = (req, file, callback) => {
     (file.mimetype && !fileTypes.mimeTypes.includes(file.mimetype))
   ) {
     const expectedTypes =
-      file.fieldname === "coverImage"
-        ? "JPG, PNG, or WebP"
-        : "PDF or EPUB";
+      file.fieldname === "coverImage" ? "JPG, PNG, or WebP" : "PDF or EPUB";
     return callback(
       new UploadValidationError(`Upload a valid ${expectedTypes} file.`),
     );
@@ -114,23 +111,11 @@ const parseProductFiles = (req, res, next) => {
   });
 };
 
-router.post(
-  "/",
-  requireTrustedOrigin,
-  requireAdmin,
-  parseProductFiles,
-  createProduct,
-);
-router.get("/admin", requireAdmin, getAdminProducts);
+router.post("/", parseProductFiles, createProduct);
+router.get("/admin", getAdminProducts);
 router.get("/", getProducts);
-router.put(
-  "/:id",
-  requireTrustedOrigin,
-  requireAdmin,
-  parseProductFiles,
-  updateProduct,
-);
-router.delete("/:id", requireTrustedOrigin, requireAdmin, deleteProduct);
+router.put("/:id", parseProductFiles, updateProduct);
+router.delete("/:id", deleteProduct);
 router.get("/:handle", getProductByHandle);
 
 export default router;

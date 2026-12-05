@@ -1,14 +1,13 @@
 import "./Login.css";
 import Antigravity from "./Antigravity.jsx";
 import { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import adminApi from "../utils/adminApi.js";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -18,36 +17,37 @@ const Login = () => {
     };
   }, []);
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    setLoginError("");
-    setSubmitting(true);
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    try {
-      await adminApi.post("/auth/login", {
-        email: formData.get("email"),
-        password: formData.get("password"),
-      });
+  setSubmitting(true);
+  setLoginError("");
 
-      const returnPath = location.state?.from?.pathname;
-      const destination =
-        typeof returnPath === "string" &&
-        returnPath.startsWith("/") &&
-        !returnPath.startsWith("//")
-          ? returnPath
-          : "/dashboard";
-      navigate(destination, { replace: true });
-    } catch (error) {
-      setLoginError(
-        error.response?.status === 401
-          ? "Email or password is incorrect."
-          : "Unable to sign in right now. Please try again.",
-      );
-    } finally {
-      setSubmitting(false);
+  try {
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email");
+    const password = formData.get("password");
+    const response = await adminApi.post("/api/admin/login", {
+      email,
+      password,
+    });
+    if (response.data.success) {
+      const verifyResponse = await adminApi.get("/api/admin/verify");
+      if (verifyResponse.data.success) {
+        navigate("/dashboard");
+      }
     }
-  };
+  } catch (error) {
+    console.error("Admin Login Error:", error);
+
+    setLoginError(
+      error.response?.data?.message ||
+        "Unable to login. Please check your connection and try again."
+    );
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <main className="login-page">

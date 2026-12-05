@@ -5,7 +5,7 @@ import ProductData from "./productData/productData";
 import { useEffect, useState } from "react";
 import Orders from "./orders/Orders";
 import { useNavigate } from "react-router-dom";
-import adminApi from "../utils/adminApi.js";
+import axios from "axios";
 
 const navigationItems = [
   { id: "overview", label: "Overview" },
@@ -39,15 +39,16 @@ const Dashboard = () => {
   const handleLogout = async () => {
     setSigningOut(true);
     setLogoutError("");
-
     try {
-      await adminApi.post("/auth/logout");
-      navigate("/Login", { replace: true });
+      await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/admin/logout`,
+        {},
+        { withCredentials: true },
+      );
+
+      navigate("/login", { replace: true });
     } catch (error) {
-      console.error("Error signing out admin:", error);
-      setLogoutError("Unable to sign out. Please try again.");
-    } finally {
-      setSigningOut(false);
+      console.error("Logout Error:", error);
     }
   };
 

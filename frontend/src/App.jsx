@@ -12,7 +12,6 @@ import Category from "./Category/Category.jsx";
 import CategoryProducts from "./Category/CategoryProducts/CategoryProducts.jsx";
 import Success from "./Success/Success.jsx";
 import Login from "./Login/Login.jsx";
-import RequireAdmin from "./Dashboard/RequireAdmin.jsx";
 
 import { Toaster } from "react-hot-toast";
 
@@ -42,19 +41,8 @@ function App() {
           <Route path="/category" element={<Category />} />
           <Route path="/category/:slug" element={<CategoryProducts />} />
         </Route>
-
-        {/* Admin Dashboard Layout */}
-        <Route
-          path="/dashboard"
-          element={
-            <RequireAdmin>
-              <Dashboard />
-            </RequireAdmin>
-          }
-        />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/Login" element={<Login />} />
-
-        {/* Payment success page */}
         <Route path="/payment_success" element={<Success />} />
       </Routes>
     </BrowserRouter>
