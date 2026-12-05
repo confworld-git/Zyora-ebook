@@ -113,9 +113,9 @@ const parseProductFiles = (req, res, next) => {
   });
 };
 
-router.post("/", parseProductFiles, createProduct);
+router.post("/", requireAdmin, parseProductFiles, createProduct);
 router.get("/admin", requireAdmin, getAdminProducts);
-router.get("/", requireAdmin, getProducts);
+router.get("/", getProducts);
 router.put("/:id", requireAdmin, parseProductFiles, updateProduct);
 router.delete("/:id", requireAdmin, deleteProduct);
 router.get("/:handle", getProductByHandle);
