@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 import connectDB from "./config/db.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
-import orderRoute from "./routes/orderRoute.js"
+import orderRoute from "./routes/orderRoute.js";
+import authRoutes from "./routes/authRoutes.js";
 
 // Initialize Express
 const app = express();
@@ -49,6 +50,7 @@ app.get("/", (req, res) => {
 app.use("/api/contact", contactRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/order", orderRoute);
+app.use("/api/admin", authRoutes);
 
 // Connect database and start server
 const PORT = process.env.PORT || 5000;

@@ -27,12 +27,12 @@ const Login = () => {
     const formData = new FormData(e.currentTarget);
     const email = formData.get("email");
     const password = formData.get("password");
-    const response = await adminApi.post("/api/admin/login", {
+    const response = await adminApi.post("/admin/login", {
       email,
       password,
     });
     if (response.data.success) {
-      const verifyResponse = await adminApi.get("/api/admin/verify");
+      const verifyResponse = await adminApi.get("/admin/verify");
       if (verifyResponse.data.success) {
         navigate("/dashboard");
       }

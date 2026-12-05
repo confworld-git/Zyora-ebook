@@ -12,6 +12,7 @@ import Category from "./Category/Category.jsx";
 import CategoryProducts from "./Category/CategoryProducts/CategoryProducts.jsx";
 import Success from "./Success/Success.jsx";
 import Login from "./Login/Login.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 
 import { Toaster } from "react-hot-toast";
 
@@ -41,7 +42,9 @@ function App() {
           <Route path="/category" element={<Category />} />
           <Route path="/category/:slug" element={<CategoryProducts />} />
         </Route>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
         <Route path="/Login" element={<Login />} />
         <Route path="/payment_success" element={<Success />} />
       </Routes>

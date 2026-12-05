@@ -13,6 +13,8 @@ import {
   updateProduct,
 } from "../controller/productController.js";
 
+import { requireAdmin } from "../middleware/adminAuth.js";
+
 const router = express.Router();
 const uploadsDirectory = fileURLToPath(
   new URL("../../uploads", import.meta.url),
@@ -112,10 +114,10 @@ const parseProductFiles = (req, res, next) => {
 };
 
 router.post("/", parseProductFiles, createProduct);
-router.get("/admin", getAdminProducts);
-router.get("/", getProducts);
-router.put("/:id", parseProductFiles, updateProduct);
-router.delete("/:id", deleteProduct);
+router.get("/admin", requireAdmin, getAdminProducts);
+router.get("/", requireAdmin, getProducts);
+router.put("/:id", requireAdmin, parseProductFiles, updateProduct);
+router.delete("/:id", requireAdmin, deleteProduct);
 router.get("/:handle", getProductByHandle);
 
 export default router;
