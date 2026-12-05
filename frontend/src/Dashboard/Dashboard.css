@@ -40,6 +40,54 @@
   list-style: none;
 }
 
+.dashboard-session-controls {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding: 18px 6px 0;
+}
+
+.dashboard-session-error {
+  margin: 0;
+  color: #ffd1c2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dashboard-signout {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.06);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease,
+    border-color 150ms ease;
+}
+
+.dashboard-signout:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dashboard-signout:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.dashboard-signout:focus-visible {
+  outline: 2px solid var(--Highlight);
+  outline-offset: 3px;
+}
+
 .bashboard_nav li {
   list-style: none;
 }
@@ -146,6 +194,39 @@
 
 .dashboard-shortcuts button:hover {
   border-color: var(--Secondary);
+}
+
+.admin-auth-state {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  color: var(--dark-primary);
+  background: #f7f6fb;
+  font-size: 14px;
+  text-align: center;
+}
+
+.admin-auth-state p {
+  margin: 0;
+}
+
+.admin-auth-state button {
+  justify-self: center;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--Secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-auth-state button:focus-visible {
+  outline: 3px solid var(--Highlight);
+  outline-offset: 3px;
 }
 
 @media (max-width: 700px) {

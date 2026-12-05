@@ -1,10 +1,15 @@
 import "./Login.css";
 import Antigravity from "./Antigravity.jsx";
 import { useState, useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import adminApi from "../utils/adminApi.js";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.body.style.border = "0";
@@ -13,16 +18,42 @@ const Login = () => {
     };
   }, []);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setNotice("Sign-in is not connected to an authentication service yet.");
+    const formData = new FormData(event.currentTarget);
+    setLoginError("");
+    setSubmitting(true);
+
+    try {
+      await adminApi.post("/auth/login", {
+        email: formData.get("email"),
+        password: formData.get("password"),
+      });
+
+      const returnPath = location.state?.from?.pathname;
+      const destination =
+        typeof returnPath === "string" &&
+        returnPath.startsWith("/") &&
+        !returnPath.startsWith("//")
+          ? returnPath
+          : "/dashboard";
+      navigate(destination, { replace: true });
+    } catch (error) {
+      setLoginError(
+        error.response?.status === 401
+          ? "Email or password is incorrect."
+          : "Unable to sign in right now. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <main className="login-page">
       <div className="login-background" aria-hidden="true">
         <Antigravity
-          count={950}
+          count={1000}
           colors={["#ff4a12", "#ffc400", "#f7a5bc"]}
           colorMode="radial"
           particleSize={1.1}
@@ -88,12 +119,17 @@ const Login = () => {
                 </span>
               </div>
 
-              <button className="login-submit" type="submit">
-                Sign in <span aria-hidden="true">→</span>
+              <button
+                className="login-submit"
+                type="submit"
+                disabled={submitting}
+              >
+                {submitting ? "Signing in…" : "Sign in"}
+                {!submitting && <span aria-hidden="true">→</span>}
               </button>
-              {notice && (
-                <p className="login-notice" role="status">
-                  {notice}
+              {loginError && (
+                <p className="login-notice login-notice-error" role="alert">
+                  {loginError}
                 </p>
               )}
             </form>

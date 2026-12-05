@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import adminApi from "../../utils/adminApi.js";
 import "./ContactData.css";
-
-const CONTACT_API = `${import.meta.env.VITE_API_URL}/api/contact`;
 
 const formatDate = (date) => {
   if (!date) return "—";
@@ -34,7 +32,7 @@ const ContactData = () => {
 
     const loadContacts = async () => {
       try {
-        const response = await axios.get(`${CONTACT_API}/contactList`);
+        const response = await adminApi.get("/contact/contactList");
         if (!Array.isArray(response.data.data)) {
           throw new Error("The server returned an invalid contact list.");
         }
@@ -70,8 +68,8 @@ const ContactData = () => {
     setNotice("");
 
     try {
-      const response = await axios.put(
-        `${CONTACT_API}/${editingContact._id}`,
+      const response = await adminApi.put(
+        `/contact/${editingContact._id}`,
         update,
       );
       setContacts((currentContacts) =>
@@ -97,7 +95,7 @@ const ContactData = () => {
     setNotice("");
 
     try {
-      await axios.delete(`${CONTACT_API}/${contact._id}`);
+      await adminApi.delete(`/contact/${contact._id}`);
       setContacts((currentContacts) =>
         currentContacts.filter((item) => item._id !== contact._id),
       );

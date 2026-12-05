@@ -9,9 +9,12 @@ import connectDB from "./config/db.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import orderRoute from "./routes/orderRoute.js"
+import authRoutes from "./routes/authRoutes.js";
+import { getClientOrigin, validateAuthConfig } from "./config/auth.js";
 
 // Initialize Express
 const app = express();
+const clientOrigin = getClientOrigin();
 const coverUploadsDirectory = fileURLToPath(
   new URL("../uploads/covers", import.meta.url),
 );
@@ -23,10 +26,11 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: clientOrigin,
     credentials: true,
   }),
 );
+app.disable("x-powered-by");
 app.use(
   "/uploads/covers",
   express.static(coverUploadsDirectory, {
@@ -48,12 +52,14 @@ app.get("/", (req, res) => {
 app.use("/api/contact", contactRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/order", orderRoute);
+app.use("/api/auth", authRoutes);
 
 // Connect database and start server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
+    validateAuthConfig();
     await connectDB();
 
     app.listen(PORT, () => {

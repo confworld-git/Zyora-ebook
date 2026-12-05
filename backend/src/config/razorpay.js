@@ -2,7 +2,7 @@ import Razorpay from "razorpay";
 
 console.log(
   "Razorpay Key Status:",
-  process.env.RAZORPAY_KEY_ID ? "Loaded" : "Missing"
+  process.env.RAZORPAY_KEY_ID ? "Received" : "Missing"
 );
 
 const razorpay = new Razorpay({

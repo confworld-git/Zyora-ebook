@@ -1,9 +1,6 @@
 import { useState } from "react";
-import axios from "axios";
+import adminApi from "../../utils/adminApi.js";
 import "./addProduct.css";
-
-const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-const PRODUCT_API = `${API_BASE_URL}/api/products`;
 
 const slugify = (value) =>
   value
@@ -81,7 +78,7 @@ const AddProduct = () => {
     setNotice("");
 
     try {
-      const response = await axios.post(PRODUCT_API, formData);
+      const response = await adminApi.post("/products", formData);
       setNotice(response.data.message || "eBook added successfully.");
       form.reset();
       setTitle("");

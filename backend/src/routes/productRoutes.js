@@ -7,10 +7,15 @@ import multer from "multer";
 import {
   createProduct,
   deleteProduct,
+  getAdminProducts,
   getProductByHandle,
   getProducts,
   updateProduct,
 } from "../controller/productController.js";
+import {
+  requireAdmin,
+  requireTrustedOrigin,
+} from "../middleware/adminAuth.js";
 
 const router = express.Router();
 const uploadsDirectory = fileURLToPath(
@@ -109,10 +114,23 @@ const parseProductFiles = (req, res, next) => {
   });
 };
 
-router.post("/", parseProductFiles, createProduct);
+router.post(
+  "/",
+  requireTrustedOrigin,
+  requireAdmin,
+  parseProductFiles,
+  createProduct,
+);
+router.get("/admin", requireAdmin, getAdminProducts);
 router.get("/", getProducts);
-router.put("/:id", parseProductFiles, updateProduct);
-router.delete("/:id", deleteProduct);
+router.put(
+  "/:id",
+  requireTrustedOrigin,
+  requireAdmin,
+  parseProductFiles,
+  updateProduct,
+);
+router.delete("/:id", requireTrustedOrigin, requireAdmin, deleteProduct);
 router.get("/:handle", getProductByHandle);
 
 export default router;

@@ -252,7 +252,12 @@ export const createProduct = async (req, res) => {
 
 export const getProducts = async (req, res) => {
   try {
-    const products = await Product.find().sort({ title: 1 }).lean();
+    const products = await Product.find({
+      status: "active",
+      published: true,
+    })
+      .sort({ title: 1 })
+      .lean();
     return res.status(200).json({
       success: true,
       data: products,
@@ -266,10 +271,28 @@ export const getProducts = async (req, res) => {
   }
 };
 
+export const getAdminProducts = async (req, res) => {
+  try {
+    const products = await Product.find().sort({ title: 1 }).lean();
+    return res.status(200).json({
+      success: true,
+      data: products,
+    });
+  } catch (error) {
+    console.error("Error fetching admin product list:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch products",
+    });
+  }
+};
+
 export const getProductByHandle = async (req, res) => {
   try {
     const product = await Product.findOne({
       handle: req.params.handle,
+      status: "active",
+      published: true,
     }).lean();
 
     if (!product) {

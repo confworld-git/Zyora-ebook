@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import adminApi from "../../utils/adminApi.js";
 import "./Orders.css";
-
-const ORDER_API = `${import.meta.env.VITE_API_URL}/api/order`;
 
 const formatCurrency = (amount) => {
   const value = Number(amount);
@@ -27,7 +25,7 @@ const Orders = () => {
 
     const loadOrders = async () => {
       try {
-        const response = await axios.get(ORDER_API);
+        const response = await adminApi.get("/order");
         if (!Array.isArray(response.data.data)) {
           throw new Error("The server returned an invalid order list.");
         }

@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import adminApi from "../../utils/adminApi.js";
 import "./productData.css";
 import "../addProduct/addProduct.css";
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
-const PRODUCT_API = `${API_BASE_URL}/api/products`;
 
 const getProductCreatedAt = (product) => {
   const date = Date.parse(
@@ -86,7 +85,7 @@ const ProductData = ({ onNavigate }) => {
 
     const fetchProducts = async () => {
       try {
-        const response = await axios.get(PRODUCT_API);
+        const response = await adminApi.get("/products/admin");
         if (!Array.isArray(response.data.data)) {
           throw new Error("The server returned invalid product data.");
         }
@@ -137,8 +136,8 @@ const ProductData = ({ onNavigate }) => {
     setNotice("");
 
     try {
-      const response = await axios.put(
-        `${PRODUCT_API}/${editingProduct._id}`,
+      const response = await adminApi.put(
+        `/products/${editingProduct._id}`,
         formData,
       );
       setProducts((currentProducts) =>
@@ -164,7 +163,7 @@ const ProductData = ({ onNavigate }) => {
     setNotice("");
 
     try {
-      const response = await axios.delete(`${PRODUCT_API}/${product._id}`);
+      const response = await adminApi.delete(`/products/${product._id}`);
       setProducts((currentProducts) =>
         currentProducts.filter((item) => item._id !== product._id),
       );

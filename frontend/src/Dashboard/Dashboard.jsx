@@ -4,6 +4,8 @@ import AddProduct from "./addProduct/addProduct";
 import ProductData from "./productData/productData";
 import { useEffect, useState } from "react";
 import Orders from "./orders/Orders";
+import { useNavigate } from "react-router-dom";
+import adminApi from "../utils/adminApi.js";
 
 const navigationItems = [
   { id: "overview", label: "Overview" },
@@ -30,6 +32,24 @@ const DashboardOverview = ({ onNavigate }) => (
 
 const Dashboard = () => {
   const [activePage, setActivePage] = useState("contacts");
+  const [logoutError, setLogoutError] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    setSigningOut(true);
+    setLogoutError("");
+
+    try {
+      await adminApi.post("/auth/logout");
+      navigate("/Login", { replace: true });
+    } catch (error) {
+      console.error("Error signing out admin:", error);
+      setLogoutError("Unable to sign out. Please try again.");
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   useEffect(() => {
     document.body.style.border = "0";
@@ -58,6 +78,21 @@ const Dashboard = () => {
               </li>
             ))}
           </ul>
+          <div className="dashboard-session-controls">
+            {logoutError && (
+              <p className="dashboard-session-error" role="alert">
+                {logoutError}
+              </p>
+            )}
+            <button
+              className="dashboard-signout"
+              type="button"
+              onClick={handleLogout}
+              disabled={signingOut}
+            >
+              {signingOut ? "Signing out…" : "Sign out"}
+            </button>
+          </div>
         </nav>
       </section>
       <section className="dashboard_content">
