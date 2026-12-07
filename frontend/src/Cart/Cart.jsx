@@ -95,7 +95,6 @@ const Cart = () => {
               `${import.meta.env.VITE_API_URL}/api/order/verify`,
               paymentResponse,
             );
-            console.log("Payment Verified:", verifyResponse.data);
             const verifiedOrder = verifyResponse.data?.order;
 
             if (
@@ -114,6 +113,7 @@ const Cart = () => {
             navigate("/payment_success", {
               state: {
                 order: {
+                  email: verifyResponse.data.email,
                   orderID: verifyResponse.data.orderID,
                   paymentId:
                     verifyResponse.data.paymentId ||

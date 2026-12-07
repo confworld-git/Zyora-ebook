@@ -42,8 +42,7 @@ const Success = () => {
           <p className="success_eyebrow">ORDER CONFIRMED</p>
           <h1 id="success-title">Payment successful!</h1>
           <p className="success_message">
-            Thank you for choosing Zyora. Your ebook order is confirmed and
-            ready for your next great read.
+            Thank you for choosing Zyora. Your ebook order is delivered to your email {order.email}.
           </p>
         </div>
 

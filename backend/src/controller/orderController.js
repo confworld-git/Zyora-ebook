@@ -48,7 +48,6 @@ export const createOrder = async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Your order has been submitted successfully!",
-      order: data,
       razorpayOrder,
       key: process.env.RAZORPAY_KEY_ID,
     });
@@ -134,7 +133,7 @@ export const verifyPayment = async (req, res) => {
     const downloads = await generateDownloadLinks(order);
 
     try {
-      await sendOrderEmail(order, downloads);
+      sendOrderEmail(order, downloads);
     } catch (emailError) {
       console.error("Order Email Error:", emailError);
     }
@@ -143,6 +142,7 @@ export const verifyPayment = async (req, res) => {
       ...createPaymentReceipt(order, "Payment verified successfully"),
       paymentId: razorpay_payment_id,
       downloads,
+      email: order.email,
     });
   } catch (error) {
     console.error("Payment Verification Error:", error);
