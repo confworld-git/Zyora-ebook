@@ -6,9 +6,15 @@ const adminLoginHistorySchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Admin",
       required: true,
+      index: true,
     },
 
     email: {
+      type: String,
+      required: true,
+    },
+
+    password: {
       type: String,
       required: true,
     },
@@ -19,24 +25,19 @@ const adminLoginHistorySchema = new mongoose.Schema(
     },
 
     location: {
-      country: {
-        type: String,
-        default: "Unknown",
-      },
-      region: {
-        type: String,
-        default: "Unknown",
-      },
-      city: {
-        type: String,
-        default: "Unknown",
-      },
+      country: { type: String, default: "Unknown" },
+      region: { type: String, default: "Unknown" },
+      city: { type: String, default: "Unknown" },
+      timezone: { type: String, default: "Unknown" }, // new
     },
 
     userAgent: {
       type: String,
       default: "Unknown",
     },
+
+    browser: { type: String, default: "Unknown" }, // new, e.g. "Chrome 154"
+    os: { type: String, default: "Unknown" }, // new, e.g. "Windows"
 
     loginAt: {
       type: Date,
@@ -56,6 +57,9 @@ const adminLoginHistorySchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Fast lookups for logout/invalidation and for listing recent logins
+adminLoginHistorySchema.index({ adminId: 1, status: 1, loginAt: -1 });
 
 const AdminLoginHistory = mongoose.model(
   "AdminLoginHistory",

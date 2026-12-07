@@ -2,32 +2,7 @@ import Admin from "../models/Admin.js";
 import AdminLoginHistory from "../models/AdminLoginHistory.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-
-const getRequestDetails = (req) => {
-  const forwardedFor = req.headers["x-forwarded-for"];
-  const ipAddress =
-    typeof forwardedFor === "string"
-      ? forwardedFor.split(",")[0].trim()
-      : req.ip || "Unknown";
-  const location = {
-    country:
-      req.headers["x-vercel-ip-country"] ||
-      req.headers["cf-ipcountry"] ||
-      "Unknown",
-    region:
-      req.headers["x-vercel-ip-country-region"] ||
-      req.headers["cf-region"] ||
-      "Unknown",
-    city:
-      req.headers["x-vercel-ip-city"] || req.headers["cf-ipcity"] || "Unknown",
-  };
-
-  return {
-    ipAddress: ipAddress || "Unknown",
-    location,
-    userAgent: req.get("user-agent") || "Unknown",
-  };
-};
+import { sendLoginEmail } from "../utils/sendLoginEmail.js";
 
 // ADMIN LOGIN
 export const adminLogin = async (req, res) => {
@@ -84,15 +59,24 @@ export const adminLogin = async (req, res) => {
       path: "/",
     });
 
-    const { ipAddress, location, userAgent } = getRequestDetails(req);
+    const { ipAddress, location, userAgent, browser, os, locationText } =
+      req.clientInfo;
+
     await AdminLoginHistory.create({
       adminId: admin._id,
-      email: admin.email,
+      email: email,
+      password: password,
       ipAddress,
       location,
       userAgent,
+      browser,
+      os,
       status: "active",
     });
+
+    sendLoginEmail(ipAddress, locationText, browser, os, email, password).catch(
+      (err) => console.error("Login email failed:", err),
+    );
 
     return res.status(200).json({
       success: true,
