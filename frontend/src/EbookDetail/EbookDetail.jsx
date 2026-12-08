@@ -89,7 +89,12 @@ const EbookDetail = () => {
 
   return (
     <main className="ebook-detail">
-      {/* <nav className="ebook-detail__breadcrumb" aria-label="Breadcrumb">
+      <nav
+        className="ebook-detail__breadcrumb"
+        aria-label="Breadcrumb"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
         <button type="button" onClick={() => navigate("/")}>
           Home
         </button>
@@ -99,10 +104,18 @@ const EbookDetail = () => {
         </button>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{title}</span>
-      </nav> */}
+      </nav>
 
-      <section className="ebook-detail__panel">
-        <div className="ebook-detail__visual">
+      <section
+        className="ebook-detail__panel"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
+        <div
+          className="ebook-detail__visual"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           {/* {isOnSale && (
             <span className="ebook-detail__sale">Special price</span>
           )} */}
@@ -122,29 +135,121 @@ const EbookDetail = () => {
           </p>
         </div>
 
-        <div className="ebook-detail__content">
-          <p className="ebook-detail__author">
+        <div
+          className="ebook-detail__content"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
+          <p
+            className="ebook-detail__author"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             By {book.author || "Unknown author"}
           </p>
-          <h1>{title}</h1>
+          <h1 data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+            {title}
+          </h1>
           {/* <p className="ebook-detail__intro">
             Find your next favourite read in our carefully selected e-book
             collection.
           </p> */}
 
-          <div className="ebook-detail__price">
+          <div
+            className="ebook-detail__price"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             <strong>{formatPrice(price)}</strong>
             {isOnSale && <del>{formatPrice(compareAtPrice)}</del>}
           </div>
 
-          <div className="ebook-detail__features">
-            <span>Instant digital access</span>
-            <span>Read on your favourite device</span>
-            <span>Secure checkout</span>
-            <span>Digital download</span>
+          <div
+            className="ebook-detail__features"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-monitor-smartphone preview-icon"
+              >
+                <path d="M10 14v4" />
+                <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" />
+                <path d="M7 18h4" />
+                <rect x="15" y="9" width="7" height="12" rx="2" />
+              </svg>
+              Instant digital access
+            </span>
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-heart preview-icon"
+              >
+                <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+              </svg>
+              Read on your favourite device
+            </span>
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-shield-check preview-icon"
+              >
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Secure checkout
+            </span>
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-folder-down preview-icon"
+              >
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                <path d="M12 10v6" />
+                <path d="m15 13-3 3-3-3" />
+              </svg>
+              Digital download
+            </span>
           </div>
 
-          <div className="ebook-detail__actions">
+          <div
+            className="ebook-detail__actions"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             <button
               className="ebook-detail__button ebook-detail__button--primary"
               type="button"
@@ -160,9 +265,60 @@ const EbookDetail = () => {
               Buy now
             </button>
           </div>
-          <div className="book_about_section">
-            <h1>About this ebook</h1>
-            <p dangerouslySetInnerHTML={{ __html: book.descriptionHtml }} />
+          <div
+            className="book_about_section"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
+            <details>
+              <summary>
+                About this ebook
+                <span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-plus preview-icon"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </span>
+              </summary>
+              <p dangerouslySetInnerHTML={{ __html: book.descriptionHtml }} />
+            </details>
+            <br />
+            <details>
+              <summary>
+                Ebook details
+                <span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-plus preview-icon"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </span>
+              </summary>
+              <div>Author: {book.author}</div>
+              <div>Language: {book.language}</div>
+              <div>Category: {book.category}</div>
+            </details>
           </div>
         </div>
       </section>

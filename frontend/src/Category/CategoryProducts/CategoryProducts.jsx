@@ -38,7 +38,7 @@ const CategoryProducts = () => {
   }, [products, slug]);
   return (
     <div className="category_page">
-      <header>
+      <header data-aos="fade-up" data-aos-anchor-placement="top-bottom">
         <Link to="/category">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -56,13 +56,20 @@ const CategoryProducts = () => {
           </svg>
           All categories
         </Link>
-        <h1 id="category_solo_page">{categoryName}</h1>
-        <span>
+        <h1
+          id="category_solo_page"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
+          {categoryName}
+        </h1>
+        <span data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           {items.length} {items.length === 1 ? "ebook" : "ebooks"}
         </span>
       </header>
 
-      <div className="topbooks__grid">
+      <div className="topbooks__grid" data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom">
         {items.map((book) => {
           const title = book.title || "Untitled eBook";
           const imagePath =

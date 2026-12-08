@@ -147,14 +147,14 @@
 
 .ebook-detail__author {
   margin: 0 0 8px;
-  color: var(--text);
+  color: var(--Secondary);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .ebook-detail__content h1 {
   margin: 0;
-  color: var(--text-h);
+  color: var(--dark-primary);
   font-family: "Fraunces", serif;
   font-size: clamp(34px, 3vw, 52px);
   line-height: 1.12;
@@ -204,13 +204,8 @@
   font-size: 13px;
 }
 
-.ebook-detail__features span::before {
-  width: 7px;
-  height: 7px;
-  flex: 0 0 7px;
-  border-radius: 50%;
-  background: var(--Secondary);
-  content: "";
+.ebook-detail__features span > svg {
+  color: var(--Secondary);
 }
 
 .ebook-detail__actions {
@@ -238,7 +233,7 @@
 }
 
 .ebook-detail__button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-5px);
 }
 
 .ebook-detail__button:focus-visible,
@@ -252,19 +247,20 @@
   color: #fff;
 }
 
-.ebook-detail__button--primary:hover {
+/* .ebook-detail__button--primary:hover {
   border-color: var(--Secondary);
   background: var(--Secondary);
-}
+} */
 
 .ebook-detail__button--secondary {
-  background: #fff;
-  color: var(--dark-primary);
+  background: var(--Secondary);
+  color: white;
+  border: none;
 }
 
-.ebook-detail__button--secondary:hover {
-  background: #f3f0ff;
-}
+/* .ebook-detail__button--secondary:hover {
+  background: var(--dark-primary);
+} */
 
 .ebook-detail__state {
   margin: 0;
@@ -286,8 +282,40 @@
   border-top: 1px solid #e5e5ef;
 }
 
-.book_about_section > h1 {
-  font-size: 24px;
+.book_about_section > details > summary {
+  font-size: 20px;
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  color: var(--dark-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px;
+  /* background-color: #f5f5f5; */
+  user-select: none;
+}
+
+.book_about_section > details > summary:hover {
+  background-color: #f5f5f5;
+}
+
+.book_about_section > details > summary > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.book_about_section > details > p {
+  padding-left: 6px;
+  font-size: 14px;
+}
+
+.book_about_section > details > div {
+  padding: 10px 6px;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid #ebebeb;
 }
 
 .book_about_section > p {

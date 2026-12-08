@@ -8,6 +8,8 @@ import toast from "react-hot-toast";
 import { useState } from "react";
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
+import empty from "../assets/Images/empty_cart.gif";
+import EmptyCart from "./EmptyCart.jsx";
 
 const loadRazorpay = () => {
   return new Promise((resolve) => {
@@ -156,21 +158,43 @@ const Cart = () => {
 
   return (
     <div className="cart">
-      <div className="cart_head">
-        <h1>Your Cart</h1>
-        <p>
+      <div
+        className="cart_head"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
+        <h1 data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+          Your Cart
+        </h1>
+        <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           Everything you love, all in one place. Review your selected books and
           get ready for your next great read.
         </p>
       </div>
-      <section className="cart_section">
+      <section
+        className="cart_section"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
         {cartData.length === 0 ? (
-          <p className="cart_empty" role="status">
-            Cart is empty
-          </p>
+          // <p className="cart_empty" role="status">
+          //   Cart is empty
+          // </p>
+          <div
+            className="cart_img_div"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
+            {/* <img className="empty_cart" src={empty} alt="empty cart" /> */}
+            <EmptyCart width={320} />
+          </div>
         ) : (
           <>
-            <div className="cart_product">
+            <div
+              className="cart_product"
+              data-aos="fade-up"
+              data-aos-anchor-placement="top-bottom"
+            >
               {cartData.map((data, index) => {
                 return (
                   <section key={data._id || index} className="cart_list_data">
@@ -257,7 +281,11 @@ const Cart = () => {
                 );
               })}
             </div>
-            <div className="checkout">
+            <div
+              className="checkout"
+              data-aos="fade-up"
+              data-aos-anchor-placement="top-bottom"
+            >
               <h1>Let us know you 🫰🏻</h1>
               <form>
                 <div>

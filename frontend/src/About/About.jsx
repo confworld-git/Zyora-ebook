@@ -11,36 +11,56 @@ const About = () => {
         <video src={about_vd} loop autoPlay muted></video>
       </div>
       <section className="about_head_section">
-        <div className="about_head">
-          <span className="home_head_subtitle">
+        <div
+          className="about_head"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
+          <span
+            className="home_head_subtitle"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             Discover More. Learn More. Imagine More.
           </span>
-          <h1 className="home_head_title">About ZYORA E-Book</h1>
-          <p>
+          <h1
+            className="home_head_title"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
+            About ZYORA E-Book
+          </h1>
+          <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             Welcome to ZYORA eLibrary, your digital destination for stories,
             knowledge, inspiration, and ideas. We believe that a great book can
             inspire a new perspective, spark creativity, build knowledge, and
             open doors to endless possibilities. That's why we're bringing
-            together a growing collection of digital E-Books designed for curious
-            minds, passionate readers, lifelong learners, and anyone who loves
-            discovering something new.
+            together a growing collection of digital E-Books designed for
+            curious minds, passionate readers, lifelong learners, and anyone who
+            loves discovering something new.
           </p>
-          <p>
+          <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             Whether you're looking for an engaging story, valuable knowledge,
             educational resources, or fresh inspiration, ZYORA eLibrary makes
             discovering your next read simple and convenient.
           </p>
         </div>
         <div className="img_template">
-          <div>
+          <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             <img src={about} alt="about" />
             {/* <video src={about_vd} loop autoPlay muted></video> */}
           </div>
         </div>
       </section>
       <section className="about_story">
-        <h1 className="home_head_title">Our Story</h1>
-        <p>
+        <h1
+          className="home_head_title"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
+          Our Story
+        </h1>
+        <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           ZYORA eLibrary was created with one simple idea: making reading and
           learning more accessible in the digital world. As the way people read
           and discover information continues to evolve, we wanted to create a
@@ -52,10 +72,20 @@ const About = () => {
         </p>
       </section>
       <section className="about_why">
-        <h1 className="home_head_title">Why Choose ZYORA E-Books?</h1>
+        <h1
+          className="home_head_title"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
+          Why Choose ZYORA E-Books?
+        </h1>
         <section>
-          <div className="about_why_content">
-            <div>
+          <div
+            className="about_why_content"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
               <h1>
                 <i>
                   <svg
@@ -84,7 +114,7 @@ const About = () => {
                 for physical delivery.
               </p>
             </div>
-            <div>
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
               <h1>
                 <i>
                   <svg
@@ -110,7 +140,7 @@ const About = () => {
                 and other reading devices.
               </p>
             </div>
-            <div>
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
               <h1>
                 <i>
                   <svg
@@ -137,7 +167,7 @@ const About = () => {
                 education, knowledge, and everyday interests.
               </p>
             </div>
-            <div>
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
               <h1>
                 <i>
                   <svg
@@ -168,7 +198,7 @@ const About = () => {
                 convenient online shopping experience.
               </p>
             </div>
-            <div>
+            <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
               <h1>
                 <i>
                   <svg
@@ -199,15 +229,24 @@ const About = () => {
               </p>
             </div>
           </div>
-          <div>
+          <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             <img src={stack} alt="stack" />
           </div>
         </section>
       </section>
       <section className="about_start">
-        <h1>Start Your Reading journey</h1>
-        <img src={book} alt="book" />
-        <button>Explore E-Books</button>
+        <h1 data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+          Start Your Reading journey
+        </h1>
+        <img
+          src={book}
+          alt="book"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        />
+        <button data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+          Explore E-Books
+        </button>
       </section>
     </div>
   );

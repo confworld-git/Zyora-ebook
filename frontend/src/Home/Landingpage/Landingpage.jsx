@@ -60,14 +60,20 @@ const Landingpage = () => {
   const activeBook = recentBooks.length ? active % recentBooks.length : 0;
 
   return (
-    <div className="landing_page">
+    <div
+      className="landing_page"
+      data-aos="fade-up"
+      data-aos-anchor-placement="top-bottom"
+    >
       <div className="home_content">
-        <h1>Endless Reading Through One Digital Library</h1>
-        <p>
+        <h1 data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+          Endless Reading Through One Digital Library
+        </h1>
+        <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           Your next favourite book is waiting. Explore a world of ebooks, enjoy
           instant access, and carry your library wherever you go.
         </p>
-        <div>
+        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           <button onClick={() => navigate("/EBooks")}>Browse all ebooks</button>
           <button>See categories</button>
         </div>

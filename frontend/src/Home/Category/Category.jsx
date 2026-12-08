@@ -174,17 +174,35 @@ const Category = ({ categories = CATEGORIES }) => {
   });
 
   return (
-    <section className="shop-cat">
+    <section
+      className="shop-cat"
+      data-aos="fade-up"
+      data-aos-anchor-placement="top-bottom"
+    >
       <header className="shop-cat__header">
         <div>
-          <h1 className="home_head_title">Shop by category</h1>
-          <p className="home_head_subtitle">
+          <h1
+            className="home_head_title"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
+            Shop by category
+          </h1>
+          <p
+            className="home_head_subtitle"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             Pick a subject and start reading in minutes.
           </p>
         </div>
       </header>
 
-      <div className="shop-cat__grid">
+      <div
+        className="shop-cat__grid"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
         {categoriesWithRecentBooks.map((c) => (
           <CategoryCard
             key={c.id}

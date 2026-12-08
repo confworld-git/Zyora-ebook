@@ -90,14 +90,18 @@ const Category = () => {
 
   return (
     <div className="category_page">
-      <header>
-        <h1>Explore Our Categories</h1>
-        <p>
+      <header data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom">
+        <h1 data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom">Explore Our Categories</h1>
+        <p data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom">
           Discover a world of stories, knowledge, and imagination. Browse our
           eBook collections and find your next great read.
         </p>
       </header>
-      <div className="shop-cat__grid">
+      <div className="shop-cat__grid" data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom">
         {categories.map((c) => (
           <CategoryCard key={c.id} {...c} />
         ))}

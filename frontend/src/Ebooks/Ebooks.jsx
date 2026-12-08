@@ -120,16 +120,24 @@ const Ebooks = () => {
 
   return (
     <div className="ebooks_list">
-      <header>
-        <div>
-          <h1>E-Books</h1>
-          <p>
+      <header data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+          <h1 data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+            E-Books
+          </h1>
+          <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             Discover your next favourite read from our collection of captivating
             e-books, handpicked for every curious mind.
           </p>
-          <span>{products.length} E-Books</span>
+          <span data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+            {products.length} E-Books
+          </span>
         </div>
-        <label className="ebooks_sort">
+        <label
+          className="ebooks_sort"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           <span>Sort by</span>
           <select
             value={sortBy}
@@ -166,6 +174,8 @@ const Ebooks = () => {
                 className="topbook-card book-hover"
                 key={book._id || book.handle}
                 onClick={() => navigate(`/Ebooks/${slugify(book.title)}`)}
+                data-aos="fade-up"
+                data-aos-anchor-placement="top-bottom"
               >
                 {book.status === "active" && book.published === true && (
                   <span className="sale_tag">Sale</span>
@@ -195,7 +205,10 @@ const Ebooks = () => {
                       className="topbook-card__add"
                       type="button"
                       aria-label={`Add ${title} to cart`}
-                      onClick={() => addToCart(book)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        addToCart(book);
+                      }}
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"

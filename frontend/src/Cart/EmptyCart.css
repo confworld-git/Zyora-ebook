@@ -1,0 +1,63 @@
+/* Empty cart animation: all classes are prefixed with ec- to avoid clashes */
+
+.ec-outline {
+  stroke: #1c1c1c;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ec-box {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ec-float  { animation: ec-float 3s ease-in-out infinite alternate; }
+.ec-shadow { animation: ec-shadow 3s ease-in-out infinite alternate; }
+.ec-eye    { animation: ec-blink 4.5s infinite; }
+.ec-twinkle { animation: ec-twinkle 2.4s ease-in-out infinite; }
+
+/* wheel spokes rotate around each wheel's center */
+.ec-spin {
+  transform-box: view-box;
+  animation: ec-spin 6s linear infinite;
+}
+.ec-spin-left  { transform-origin: 330px 364px; }
+.ec-spin-right { transform-origin: 412px 364px; }
+
+/* staggered twinkle delays */
+.ec-d1 { animation-delay: 0.3s; }
+.ec-d2 { animation-delay: 0.8s; }
+.ec-d3 { animation-delay: 1.3s; }
+.ec-d4 { animation-delay: 1.8s; }
+.ec-d5 { animation-delay: 0.5s; }
+
+@keyframes ec-float {
+  from { transform: translateY(6px); }
+  to   { transform: translateY(-10px); }
+}
+
+@keyframes ec-shadow {
+  from { transform: scale(1.05); opacity: 1; }
+  to   { transform: scale(0.82); opacity: 0.6; }
+}
+
+@keyframes ec-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94%           { transform: scaleY(0.1); }
+}
+
+@keyframes ec-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ec-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 1;    transform: scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-float, .ec-shadow, .ec-eye, .ec-twinkle, .ec-spin {
+    animation: none !important;
+  }
+}

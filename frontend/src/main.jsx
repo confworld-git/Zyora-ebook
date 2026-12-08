@@ -5,6 +5,16 @@ import App from "./App.jsx";
 import { ProductProvider } from "./context/ProductContext";
 import { CartProvider } from "./context/CartContext.jsx";
 
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+AOS.init({
+  duration: 600,
+  once: false,
+  offset: 100,
+  easing: "ease-in-out",
+});
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ProductProvider>

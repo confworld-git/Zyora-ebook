@@ -80,26 +80,50 @@ const BENEFITS = [
 
 const Why = () => {
   return (
-    <section className="why" aria-labelledby="why-title">
+    <section className="why" aria-labelledby="why-title"         data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom">
       <header className="why__header">
         <div>
-          <h1 className="home_head_title" id="why-title">
+          <h1
+            className="home_head_title"
+            id="why-title"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             Why readers choose Zyora eBook
           </h1>
-          <p className="home_head_subtitle">
+          <p
+            className="home_head_subtitle"
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             We keep buying simple, so you spend your time reading instead of
             waiting.
           </p>
         </div>
-        <button className="why__cta" type="button">
+        <button
+          className="why__cta"
+          type="button"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           Start reading
           <span aria-hidden="true">↗</span>
         </button>
       </header>
 
-      <div className="why_list">
+      <div
+        className="why_list"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
         {BENEFITS.map(({ title, description, icon }) => (
-          <article className="why-card" key={title}>
+          <article
+            className="why-card"
+            key={title}
+            data-aos="fade-up"
+            data-aos-anchor-placement="top-bottom"
+          >
             <div className="why-card__icon" aria-hidden="true">
               {icon}
             </div>

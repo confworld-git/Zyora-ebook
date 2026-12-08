@@ -4,6 +4,7 @@ import "./Topbooks.css";
 import BookCover from "../BookCover/BookCover";
 import { useProducts } from "../../context/ProductContext";
 import { slugify } from "../../utils/slugify";
+import { useCart } from "../../context/CartContext.jsx";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -43,6 +44,7 @@ const resolveImageUrl = (imagePath) => {
 
 const Topbooks = () => {
   const navigate = useNavigate();
+  const { addToCart } = useCart();
   const { products, loading, error } = useProducts();
   const recentBooks = useMemo(
     () =>
@@ -58,12 +60,26 @@ const Topbooks = () => {
   );
 
   return (
-    <section className="topbooks" aria-labelledby="topbooks-title">
+    <section
+      className="topbooks"
+      aria-labelledby="topbooks-title"
+      data-aos="fade-up"
+      data-aos-anchor-placement="top-bottom"
+    >
       <header className="topbooks__header">
-        <h1 className="home_head_title" id="topbooks-title">
+        <h1
+          className="home_head_title"
+          id="topbooks-title"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           New ebooks
         </h1>
-        <p className="home_head_subtitle">
+        <p
+          className="home_head_subtitle"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           Explore the newest additions to our collection.
         </p>
       </header>
@@ -81,7 +97,11 @@ const Topbooks = () => {
           No recently published books are available yet.
         </p>
       ) : (
-        <div className="topbooks__grid">
+        <div
+          className="topbooks__grid"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           {recentBooks.map((book) => {
             const title = book.title || "Untitled eBook";
             const imagePath =
@@ -135,6 +155,10 @@ const Topbooks = () => {
                       className="topbook-card__add"
                       type="button"
                       aria-label={`Add ${title} to cart`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        addToCart(book);
+                      }}
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"

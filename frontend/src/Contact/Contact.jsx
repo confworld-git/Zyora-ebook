@@ -27,21 +27,47 @@ function Contact() {
   };
 
   return (
-    <main className="contact-page">
-      <section className="contact-intro" aria-labelledby="contact-title">
-        <h1 id="contact-title">
+    <main
+      className="contact-page"
+      data-aos="fade-up"
+      data-aos-anchor-placement="top-bottom"
+    >
+      <section
+        className="contact-intro"
+        aria-labelledby="contact-title"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
+        <h1
+          id="contact-title"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           Talk to the <span className="highlight_text">Zyora</span> eBook team
         </h1>
-        <p className="contact-lead">
+        <p
+          className="contact-lead"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           Questions about an order, a download or a title? Send us a message and
           a real person will answer.
         </p>
-        <p className="contact-description">
+        <p
+          className="contact-description"
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           Have questions about ZYORA eBooks or digital downloads? Contact our
           support team for assistance with purchases, downloads, and general
           enquiries.
         </p>
-        <a className="contact-email" href={`mailto:${SUPPORT_EMAIL}`}>
+        <a
+          className="contact-email"
+          href={`mailto:${SUPPORT_EMAIL}`}
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           <span className="contact-email-icon" aria-hidden="true">
             @
           </span>
@@ -67,6 +93,8 @@ function Contact() {
       <section
         className="contact-form-card"
         aria-labelledby="contact-form-title"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
       >
         <div className="contact-form-heading">
           <div>
