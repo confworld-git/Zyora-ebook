@@ -192,6 +192,9 @@ const Ebooks = () => {
             <option value="price-low-high">Price Low - High</option>
           </select>
         </label>
+        {/* <label>
+          <input type="text" placeholder="search" />
+        </label> */}
       </header>
       {products.length === 0 ? (
         <p className="ebooks_state">No eBooks are available yet.</p>

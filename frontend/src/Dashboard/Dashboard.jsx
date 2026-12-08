@@ -104,8 +104,8 @@ const Dashboard = () => {
         {activePage === "products" && (
           <ProductData onNavigate={setActivePage} />
         )}
-        {activePage === "addebook" && <AddProduct />}
         {activePage === "orders" && <Orders />}
+        {activePage === "addebook" && <AddProduct />}
       </section>
     </div>
   );
