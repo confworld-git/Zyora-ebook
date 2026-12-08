@@ -5,6 +5,7 @@ import { useProducts } from "../../context/ProductContext";
 import BookCover from "../../Home/BookCover/BookCover";
 import { useCart } from "../../context/CartContext";
 import { useNavigate } from "react-router-dom";
+import SEO, { SITE_URL } from "../../SEO.jsx";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -36,8 +37,52 @@ const CategoryProducts = () => {
     const items = products.filter((p) => slugify(p.category) === slug);
     return { items, categoryName: items[0]?.category };
   }, [products, slug]);
+  const displayCategory =
+    categoryName ||
+    (slug || "")
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  const pagePath = `/category/${slug}`;
+  const pageTitle = `${displayCategory} E-Books`;
+  const pageDescription = `Browse ${items.length} ${
+    items.length === 1 ? "e-book" : "e-books"
+  } in the ${displayCategory} category at ZYORA.`;
+
   return (
     <div className="category_page">
+      <SEO
+        title={pageTitle}
+        description={pageDescription}
+        keywords={`${displayCategory} e-books, ${displayCategory} books, ZYORA`}
+        path={pagePath}
+        pageType="CollectionPage"
+        noIndex={!categoryName}
+        structuredData={[
+          {
+            "@type": "ItemList",
+            name: `${displayCategory} E-Books`,
+            numberOfItems: items.length,
+            itemListElement: items.map((book, index) => {
+              const bookTitle = book.title || "Untitled eBook";
+              const imagePath =
+                book.coverImage || book.images?.find((image) => image.url)?.url;
+              const imageUrl = resolveImageUrl(imagePath);
+
+              return {
+                "@type": "ListItem",
+                position: index + 1,
+                item: {
+                  "@type": "Book",
+                  name: bookTitle,
+                  url: `${SITE_URL}/Ebooks/${slugify(bookTitle)}`,
+                  ...(imageUrl ? { image: imageUrl } : {}),
+                },
+              };
+            }),
+          },
+        ]}
+      />
       <header data-aos="fade-up" data-aos-anchor-placement="top-bottom">
         <Link to="/category">
           <svg

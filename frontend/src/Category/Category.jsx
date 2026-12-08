@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { useProducts } from "../context/ProductContext";
 import BookCover from "../Home/BookCover/BookCover";
 import { slugify } from "../utils/slugify";
+import SEO, { SITE_URL } from "../SEO.jsx";
 
 const COLORS = [
   "#fde68a",
@@ -90,6 +91,29 @@ const Category = () => {
 
   return (
     <div className="category_page">
+      <SEO
+        title="Browse E-Book Categories"
+        description="Explore ZYORA eBook categories to find stories, knowledge, and digital books for your interests."
+        keywords="e-book categories, browse books by category, ZYORA e-books"
+        path="/category"
+        pageType="CollectionPage"
+        structuredData={[
+          {
+            "@type": "ItemList",
+            name: "E-Book Categories",
+            numberOfItems: categories.length,
+            itemListElement: categories.map((category, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "CollectionPage",
+                name: category.name,
+                url: `${SITE_URL}${category.href}`,
+              },
+            })),
+          },
+        ]}
+      />
       <header data-aos="fade-up"
         data-aos-anchor-placement="top-bottom">
         <h1 data-aos="fade-up"

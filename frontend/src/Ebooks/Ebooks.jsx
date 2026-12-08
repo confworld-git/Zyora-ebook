@@ -6,6 +6,7 @@ import BookCover from "../Home/BookCover/BookCover";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 import { slugify } from "../utils/slugify";
+import SEO, { SITE_URL } from "../SEO.jsx";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -95,10 +96,48 @@ const Ebooks = () => {
         );
     }
   });
+  const pageSEO = (
+    <SEO
+      title="Browse E-Books"
+      description="Discover your next favourite read from ZYORA's collection of captivating e-books, handpicked for every curious mind."
+      keywords="e-books, digital books, online e-books, browse books"
+      path="/Ebooks"
+      pageType="CollectionPage"
+      noIndex={loading || Boolean(error)}
+      structuredData={[
+        {
+          "@type": "ItemList",
+          name: "ZYORA E-Books",
+          numberOfItems: products.length,
+          itemListElement: products.map((book, index) => {
+            const title = book.title || "Untitled eBook";
+            const imagePath =
+              book.coverImage || book.images?.find((image) => image.url)?.url;
+            const imageUrl = resolveImageUrl(imagePath);
+
+            return {
+              "@type": "ListItem",
+              position: index + 1,
+              item: {
+                "@type": "Book",
+                name: title,
+                url: `${SITE_URL}/Ebooks/${slugify(book.title)}`,
+                ...(book.author
+                  ? { author: { "@type": "Person", name: book.author } }
+                  : {}),
+                ...(imageUrl ? { image: imageUrl } : {}),
+              },
+            };
+          }),
+        },
+      ]}
+    />
+  );
 
   if (loading) {
     return (
       <div className="ebooks_list">
+        {pageSEO}
         <h1>E-Books</h1>
         <p className="ebooks_state" role="status">
           Loading eBooks…
@@ -110,6 +149,7 @@ const Ebooks = () => {
   if (error) {
     return (
       <div className="ebooks_list">
+        {pageSEO}
         <h1>E-Books</h1>
         <p className="ebooks_state ebooks_error" role="alert">
           {error}
@@ -120,6 +160,7 @@ const Ebooks = () => {
 
   return (
     <div className="ebooks_list">
+      {pageSEO}
       <header data-aos="fade-up" data-aos-anchor-placement="top-bottom">
         <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           <h1 data-aos="fade-up" data-aos-anchor-placement="top-bottom">

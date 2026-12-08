@@ -5,6 +5,7 @@ import { useProducts } from "../context/ProductContext";
 import { useCart } from "../context/CartContext";
 import { slugify } from "../utils/slugify";
 import BookCover from "../Home/BookCover/BookCover";
+import SEO, { SITE_URL } from "../SEO.jsx";
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:5000"
@@ -30,6 +31,13 @@ const formatPrice = (value) => {
   }).format(value);
 };
 
+const getDescriptionText = (html) =>
+  String(html || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
 const EbookDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -42,32 +50,63 @@ const EbookDetail = () => {
 
   if (loading) {
     return (
-      <main className="ebook-detail">
-        <p className="ebook-detail__state" role="status">
-          Loading e-book…
-        </p>
-      </main>
+      <>
+        <SEO
+          title={
+            slug
+              ? `${slug
+                  .split("-")
+                  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                  .join(" ")} E-Book`
+              : "E-Book Details"
+          }
+          description="Discover digital e-books at ZYORA E-Books."
+          path={`/Ebooks/${slug}`}
+          noIndex
+        />
+        <main className="ebook-detail">
+          <p className="ebook-detail__state" role="status">
+            Loading e-book…
+          </p>
+        </main>
+      </>
     );
   }
 
   if (error) {
     return (
-      <main className="ebook-detail">
-        <p
-          className="ebook-detail__state ebook-detail__state--error"
-          role="alert"
-        >
-          {error}
-        </p>
-      </main>
+      <>
+        <SEO
+          title="E-Book Not Available"
+          description="This e-book is currently unavailable at ZYORA E-Books."
+          path={`/Ebooks/${slug}`}
+          noIndex
+        />
+        <main className="ebook-detail">
+          <p
+            className="ebook-detail__state ebook-detail__state--error"
+            role="alert"
+          >
+            {error}
+          </p>
+        </main>
+      </>
     );
   }
 
   if (!book) {
     return (
-      <main className="ebook-detail">
-        <p className="ebook-detail__state">This e-book could not be found.</p>
-      </main>
+      <>
+        <SEO
+          title="E-Book Not Found"
+          description="This e-book could not be found at ZYORA E-Books."
+          path={`/Ebooks/${slug}`}
+          noIndex
+        />
+        <main className="ebook-detail">
+          <p className="ebook-detail__state">This e-book could not be found.</p>
+        </main>
+      </>
     );
   }
 
@@ -75,11 +114,43 @@ const EbookDetail = () => {
   const imagePath =
     book.coverImage || book.images?.find((image) => image.url)?.url;
   const price = getPrice(book.price ?? book.variants?.[0]?.price);
+  const description =
+    book.seoDescription ||
+    getDescriptionText(book.descriptionHtml).slice(0, 160) ||
+    `Discover ${title} by ${book.author || "ZYORA"} as a digital e-book.`;
+  const pagePath = `/Ebooks/${slugify(title)}`;
+  const imageUrl = resolveImageUrl(imagePath);
   const compareAtPrice = getPrice(
     book.compareAtPrice ?? book.variants?.[0]?.compareAtPrice,
   );
   const isOnSale =
     price !== null && compareAtPrice !== null && compareAtPrice > price;
+  const bookSchema = {
+    "@type": ["Book", "Product"],
+    "@id": `${SITE_URL}${pagePath}#book`,
+    name: title,
+    url: `${SITE_URL}${pagePath}`,
+    description,
+    image: imageUrl || undefined,
+    author: book.author
+      ? {
+          "@type": "Person",
+          name: book.author,
+        }
+      : undefined,
+    bookFormat: "https://schema.org/EBook",
+    genre: book.category || undefined,
+    inLanguage: book.language || undefined,
+    offers:
+      price === null
+        ? undefined
+        : {
+            "@type": "Offer",
+            url: `${SITE_URL}${pagePath}`,
+            priceCurrency: "USD",
+            price,
+          },
+  };
   // const descriptionHtml = book.descriptionHtml;
   const addBookToCart = () => addToCart(book);
   const buyNow = () => {
@@ -89,6 +160,17 @@ const EbookDetail = () => {
 
   return (
     <main className="ebook-detail">
+      <SEO
+        title={book.seoTitle || `${title} eBook by ${book.author || "ZYORA"}`}
+        description={description}
+        keywords={[title, book.author, book.category, "e-book"]
+          .filter(Boolean)
+          .join(", ")}
+        path={pagePath}
+        image={imageUrl || undefined}
+        pageType="ItemPage"
+        structuredData={[bookSchema]}
+      />
       <nav
         className="ebook-detail__breadcrumb"
         aria-label="Breadcrumb"

@@ -1,6 +1,7 @@
 import "./Contact.css";
 import axios from "axios";
 import toast from "react-hot-toast";
+import SEO from "../SEO.jsx";
 
 const SUPPORT_EMAIL = "support@zyoraecom.in";
 const subject = "Support Request - ZYORA";
@@ -36,6 +37,13 @@ function Contact() {
       data-aos="fade-up"
       data-aos-anchor-placement="top-bottom"
     >
+      <SEO
+        title="Contact ZYORA E-Books"
+        description="Contact the ZYORA eBook support team for help with purchases, digital downloads, and general enquiries."
+        keywords="contact ZYORA, e-book support, digital download help"
+        path="/contact"
+        pageType="ContactPage"
+      />
       <section
         className="contact-intro"
         aria-labelledby="contact-title"

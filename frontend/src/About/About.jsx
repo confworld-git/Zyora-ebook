@@ -3,10 +3,18 @@ import book from "../assets/Images/book.png";
 import about from "../assets/Images/about.png";
 import about_vd from "../assets/Images/about1.mp4";
 import stack from "../assets/Images/stack.jfif";
+import SEO from "../SEO.jsx";
 
 const About = () => {
   return (
     <div className="about">
+      <SEO
+        title="About ZYORA E-Books"
+        description="Learn about ZYORA eLibrary and our mission to make digital reading and learning accessible through a growing collection of e-books."
+        keywords="about ZYORA, digital e-book library, online e-books"
+        path="/about"
+        pageType="AboutPage"
+      />
       <div className="about_video">
         <video src={about_vd} loop autoPlay muted></video>
       </div>

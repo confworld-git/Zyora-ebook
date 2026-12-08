@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 
 const SITE_NAME = "ZYORA E-Books";
-const SITE_URL = "https://ebooks.zyoraecom.in";
+export const SITE_URL = "https://ebooks.zyoraecom.in";
 const DEFAULT_IMAGE = `${SITE_URL}/ebook_logo.png`;
 
 const SEO = ({
@@ -12,12 +12,47 @@ const SEO = ({
   image = DEFAULT_IMAGE,
   type = "website",
   noIndex = false,
+  pageType = "WebPage",
+  structuredData = [],
 }) => {
   const fullTitle = title.includes("ZYORA")
     ? title
     : `${title} | ${SITE_NAME}`;
 
   const canonicalURL = `${SITE_URL}${path}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": pageType,
+        "@id": `${canonicalURL}#webpage`,
+        url: canonicalURL,
+        name: fullTitle,
+        description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        inLanguage: "en",
+      },
+      ...structuredData,
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: DEFAULT_IMAGE,
+        },
+      },
+    ],
+  };
 
   return (
     <Helmet>
@@ -50,6 +85,10 @@ const SEO = ({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+
+      <script type="application/ld+json">
+        {JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+      </script>
     </Helmet>
   );
 };
