@@ -145,4 +145,7 @@
   .shop-cat__grid {
     grid-template-columns: 1fr;
   }
+  .shop-cat{
+    padding: 30px;
+  }
 }

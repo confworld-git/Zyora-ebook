@@ -170,3 +170,31 @@
   border-radius: 5px;
   cursor: pointer;
 }
+
+@media (max-width: 600px) {
+  .about_head_section{
+    flex-direction: column;
+    padding: 30px;
+  }
+  .about_story{
+    padding: 0px 30px;
+  }
+  .about_why{
+    margin: 0px 10px;
+  }
+  .about_why > section{
+    flex-direction: column;
+  }
+  .about_start > img{
+    width: 100%;
+    height: 150px;
+    margin: 0px 20px;
+    object-fit: contain;
+  }
+  .about_start > h1{
+    font-size: 40px;
+  }
+  .about_start{
+    margin-top: 0px;
+  }
+}

@@ -178,7 +178,7 @@
 
 @media (max-width: 640px) {
   .topbooks {
-    padding: 36px 22px;
+    padding: 30px;
   }
 
   .topbooks__grid {

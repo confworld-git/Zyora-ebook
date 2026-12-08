@@ -47,3 +47,13 @@
 .category_page > header > a:hover {
   transform: translateX(-4px);
 }
+
+@media (max-width: 600px) {
+  .category_page{
+    padding: 30px;
+  }
+  .category_page > header > p{
+    width: 100%;
+    margin-top: 8px;
+  }
+}

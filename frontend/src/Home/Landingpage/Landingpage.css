@@ -121,7 +121,7 @@
   .landing_page {
     flex-direction: column;
     height: auto;
-    min-height: 100vh;
+    /* min-height: 100vh; */
     gap: 24px;
     padding: 24px 0;
   }
@@ -186,7 +186,9 @@
 }
 
 .fan_book {
-  transition: transform 0.6s ease, opacity 0.1s ease;
+  transition:
+    transform 0.6s ease,
+    opacity 0.1s ease;
 }
 
 .fan_book.pos-hidden {
@@ -195,4 +197,22 @@
   /* tuck it behind the last visible book; copy .pos-2's transform here */
   transform: translateX(0) scale(0.8);
   z-index: 0;
+}
+
+@media (max-width: 600px) {
+  .landing_page {
+    padding: 30px;
+  }
+  .home_content > h1 {
+    font-size: 45px;
+    line-height: normal;
+  }
+  /* .landing_page {
+    height: fit-content;
+    min-height: 70vh;
+    margin-bottom: 100px;
+  } */
+  .books_model>div{
+    height: 310px;
+  }
 }

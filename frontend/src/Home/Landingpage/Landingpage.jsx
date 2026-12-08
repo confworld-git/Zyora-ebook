@@ -97,42 +97,44 @@ const Landingpage = () => {
             Recently published books will appear here.
           </p>
         ) : (
-          recentBooks.map((book, index) => {
-            const title = book.title || "Untitled eBook";
-            const imagePath =
-              book.coverImage || book.images?.find((image) => image.url)?.url;
-            const imageUrl = resolveImageUrl(imagePath);
-            const pos =
-              (index - activeBook + recentBooks.length) % recentBooks.length;
-            const isVisible = pos < VISIBLE_BOOKS;
-
-            return (
-              <button
-                key={book._id || book.handle}
-                type="button"
-                className={`fan_book ${isVisible ? `pos-${pos}` : "pos-hidden"}`}
-                // onClick={() => setActive(index)}
-                onClick={() => navigate(`/Ebooks/${slugify(book.title)}`)}
-                aria-label={`Show ${title}`}
-                aria-hidden={!isVisible}
-                tabIndex={isVisible ? 0 : -1}
-                style={
-                  imageUrl
-                    ? undefined
-                    : {
-                        background:
-                          "linear-gradient(145deg, #ffb347 0%, #ff7043 52%, #030164 100%)",
-                      }
-                }
-              >
-                {imageUrl ? (
-                  <img src={imageUrl} alt={title} draggable="false" />
-                ) : (
-                  <span className="fan_book__placeholder">{title}</span>
-                )}
-              </button>
-            );
-          })
+          <div>
+            {recentBooks.map((book, index) => {
+              const title = book.title || "Untitled eBook";
+              const imagePath =
+                book.coverImage || book.images?.find((image) => image.url)?.url;
+              const imageUrl = resolveImageUrl(imagePath);
+              const pos =
+                (index - activeBook + recentBooks.length) % recentBooks.length;
+              const isVisible = pos < VISIBLE_BOOKS;
+  
+              return (
+                <button
+                  key={book._id || book.handle}
+                  type="button"
+                  className={`fan_book ${isVisible ? `pos-${pos}` : "pos-hidden"}`}
+                  // onClick={() => setActive(index)}
+                  onClick={() => navigate(`/Ebooks/${slugify(book.title)}`)}
+                  aria-label={`Show ${title}`}
+                  aria-hidden={!isVisible}
+                  tabIndex={isVisible ? 0 : -1}
+                  style={
+                    imageUrl
+                      ? undefined
+                      : {
+                          background:
+                            "linear-gradient(145deg, #ffb347 0%, #ff7043 52%, #030164 100%)",
+                        }
+                  }
+                >
+                  {imageUrl ? (
+                    <img src={imageUrl} alt={title} draggable="false" />
+                  ) : (
+                    <span className="fan_book__placeholder">{title}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         )}
       </div>
     </div>

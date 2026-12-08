@@ -90,15 +90,11 @@
 
 @media (max-width: 640px) {
   .ebooks_list {
-    padding: 36px 22px;
+    padding: 36px 30px;
   }
 
   .ebooks_list > header {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .ebooks_list > header p {
-    margin: -12px 0 0;
   }
 }
