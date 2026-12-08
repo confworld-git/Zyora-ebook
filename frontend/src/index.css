@@ -28,7 +28,8 @@ li,
 button,
 input,
 p,
-span {
+span,
+label {
   font-family: "poppins", sans-serif;
 }
 

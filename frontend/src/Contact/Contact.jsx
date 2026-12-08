@@ -3,6 +3,10 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 const SUPPORT_EMAIL = "support@zyoraecom.in";
+const subject = "Support Request - ZYORA";
+const body = `Hello ZYORA Support Team,
+You can write your query here...
+Thank you.`;
 
 function Contact() {
   const handleSubmit = async (event) => {
@@ -45,14 +49,14 @@ function Contact() {
         >
           Talk to the <span className="highlight_text">Zyora</span> eBook team
         </h1>
-        <p
+        {/* <p
           className="contact-lead"
           data-aos="fade-up"
           data-aos-anchor-placement="top-bottom"
         >
           Questions about an order, a download or a title? Send us a message and
           a real person will answer.
-        </p>
+        </p> */}
         <p
           className="contact-description"
           data-aos="fade-up"
@@ -64,7 +68,9 @@ function Contact() {
         </p>
         <a
           className="contact-email"
-          href={`mailto:${SUPPORT_EMAIL}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}
           data-aos="fade-up"
           data-aos-anchor-placement="top-bottom"
         >
@@ -120,8 +126,7 @@ function Contact() {
           </span>
         </div>
         <p className="contact-form-description">
-          Fill in the details below and your email app will open with your
-          message ready to send.
+          Please fill in the details below, or send us an email directly.
         </p>
 
         <form className="contact-form" onSubmit={handleSubmit}>
