@@ -4,6 +4,7 @@ import "./index.css";
 import App from "./App.jsx";
 import { ProductProvider } from "./context/ProductContext";
 import { CartProvider } from "./context/CartContext.jsx";
+import { HelmetProvider } from "react-helmet-async";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -17,10 +18,12 @@ AOS.init({
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ProductProvider>
-      <CartProvider>
-        <App />
-      </CartProvider>
-    </ProductProvider>
+    <HelmetProvider>
+      <ProductProvider>
+        <CartProvider>
+          <App />
+        </CartProvider>
+      </ProductProvider>
+    </HelmetProvider>
   </StrictMode>,
 );
