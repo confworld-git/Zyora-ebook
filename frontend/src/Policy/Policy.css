@@ -1,0 +1,125 @@
+.policy-page {
+  min-height: 60vh;
+  padding: clamp(2.5rem, 7vw, 5rem) 1.25rem;
+  background: linear-gradient(145deg, #f8f7fc, #fff 68%);
+  font-size: 0.9375rem;
+}
+
+.policy-card {
+  width: 70%;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid rgba(3, 1, 100, 0.08);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 3.5rem rgba(23, 20, 63, 0.08);
+}
+
+.policy-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--Secondary, #ff4000);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.policy-card h1 {
+  margin: 0;
+  color: var(--text-h, #17143f);
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.55rem, 4.5vw, 2rem);
+  line-height: 1.12;
+}
+
+.policy-intro {
+  margin: 1.25rem 0 0;
+  color: var(--text, #5b5880);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.policy-date {
+  margin: 0.75rem 0 0;
+  color: var(--text, #5b5880);
+  font-size: 0.8125rem;
+}
+
+.policy-notice {
+  margin: 1.75rem 0 2.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--Secondary, #ff4000);
+  border-radius: 0.5rem;
+  background: #fff5f1;
+  color: var(--text-h, #17143f);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.policy-section + .policy-section {
+  margin-top: 1.75rem;
+}
+
+.policy-section h2 {
+  margin: 0 0 0.5rem;
+  color: var(--text-h, #17143f);
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.125rem, 2vw, 1.25rem);
+}
+
+.policy-section p {
+  margin: 0;
+  color: var(--text, #5b5880);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.policy-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text, #5b5880);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.policy-section .policy-list-intro {
+  margin-top: 0.75rem;
+  color: var(--text-h, #17143f);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+
+.policy-section .policy-followup {
+  margin-top: 0.75rem;
+}
+
+.policy-list li::marker {
+  color: var(--Secondary, #ff4000);
+}
+
+.policy-section a {
+  color: var(--primary, #011a90);
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.policy-section a:hover {
+  color: var(--Secondary, #ff4000);
+}
+
+.policy-section a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .policy-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

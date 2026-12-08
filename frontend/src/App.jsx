@@ -13,6 +13,9 @@ import CategoryProducts from "./Category/CategoryProducts/CategoryProducts.jsx";
 import Success from "./Success/Success.jsx";
 import Login from "./Login/Login.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
+import Shipping from "./Policy/Shipping.jsx";
+import Refund from "./Policy/Refund.jsx";
+import Terms from "./Policy/Terms.jsx";
 
 import { Toaster } from "react-hot-toast";
 
@@ -38,6 +41,9 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/Ebooks" element={<Ebooks />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/shipping-policy" element={<Shipping />} />
+          <Route path="/refund-policy" element={<Refund />} />
+          <Route path="/terms-of-service" element={<Terms />} />
           <Route path="/Ebooks/:slug" element={<EbookDetail />} />
           <Route path="/category" element={<Category />} />
           <Route path="/category/:slug" element={<CategoryProducts />} />
