@@ -47,13 +47,13 @@ const Footer = () => {
           <h2 id="footer-policies">Service and policies</h2>
           <ul>
             <li>
-              <a href="/about">Terms of Service</a>
+              <a href="/terms-of-service">Terms of Service</a>
             </li>
             <li>
-              <a href="/contact">Refund Policy</a>
+              <a href="/refund-policy">Refund Policy</a>
             </li>
             <li>
-              <a href="/contact">Shipping Policy</a>
+              <a href="/shipping-policy">Shipping Policy</a>
             </li>
           </ul>
         </nav>
