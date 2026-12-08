@@ -80,8 +80,12 @@ const BENEFITS = [
 
 const Why = () => {
   return (
-    <section className="why" aria-labelledby="why-title"         data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom">
+    <section
+      className="why"
+      aria-labelledby="why-title"
+      data-aos="fade-up"
+      data-aos-anchor-placement="top-bottom"
+    >
       <header className="why__header">
         <div>
           <h1
