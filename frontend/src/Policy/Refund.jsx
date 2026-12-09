@@ -16,7 +16,7 @@ const Refund = () => {
           <p>We will gladly help or refund you in these cases:</p>
           <ul className="policy-list">
             <li>
-              The file is corrupted, incomplete, or will not open, and we cannot
+              The file is corrupted, incomplete or will not open and we cannot
               fix it.
             </li>
             <li>You were charged more than once for the same order.</li>
@@ -48,7 +48,7 @@ const Refund = () => {
           <h2>When refunds are not available</h2>
           <p>
             We do not offer refunds for change of mind, accidental purchases
-            where the file has already been downloaded, or because the content
+            where the file has already been downloaded or because the content
             did not meet your personal expectations. Please read the product
             description and preview carefully before buying.
           </p>

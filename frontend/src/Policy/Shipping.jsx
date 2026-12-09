@@ -6,7 +6,7 @@ const Shipping = () => {
       <article className="policy-card">
         <h1>Shipping Policy (Digital Delivery)</h1>
         <p className="policy-intro">
-          We sell digital products only. No physical item is shipped, and there
+          We sell digital products only. No physical item is shipped and there
           are no shipping charges.
         </p>
 
@@ -34,7 +34,7 @@ const Shipping = () => {
         <section className="policy-section">
           <h2>Didn&apos;t receive it?</h2>
           <p>
-            Please check your spam, junk, and promotions folders first. If the
+            Please check your spam, junk and promotions folders first. If the
             email is still missing, contact us at{" "}
             <a href="mailto:support@zyoraecom.in">support@zyoraecom.in</a> with
             your order number and we will resend it.

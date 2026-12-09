@@ -91,7 +91,6 @@
 }
 
 .why-card {
-  min-height: 220px;
   padding: 24px 22px;
   box-sizing: border-box;
   border: 1px solid rgba(3, 1, 100, 0.06);
@@ -111,31 +110,20 @@
 .why-card__icon {
   width: 48px;
   height: 48px;
-  margin-bottom: 24px;
   box-sizing: border-box;
   border: 1px dashed rgba(1, 26, 144, 0.3);
   border-radius: 15px;
-  background: var(--Highlight);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--primary);
+  color: white;
 }
 
 .why-card__icon svg {
   display: block;
   width: 24px;
   height: 24px;
-  margin: 11px;
-  color: #011a90;
-}
-
-.why-card:nth-child(2) .why-card__icon {
-  background: var(--Highlight);
-}
-
-.why-card:nth-child(3) .why-card__icon {
-  background: var(--Highlight);
-}
-
-.why-card:nth-child(4) .why-card__icon {
-  background: var(--Highlight);
 }
 
 .why-card h3 {
@@ -143,7 +131,9 @@
   color: #030164;
   font-family: "Fraunces", serif;
   font-size: 20px;
-  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .why-card p {

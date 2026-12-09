@@ -93,7 +93,7 @@ const Category = () => {
     <div className="category_page">
       <SEO
         title="Browse E-Book Categories"
-        description="Explore ZYORA eBook categories to find stories, knowledge, and digital books for your interests."
+        description="Explore ZYORA eBook categories to find stories, knowledge and digital books for your interests."
         keywords="e-book categories, browse books by category, ZYORA e-books"
         path="/category"
         pageType="CollectionPage"
@@ -120,7 +120,7 @@ const Category = () => {
         data-aos-anchor-placement="top-bottom">Explore Our Categories</h1>
         <p data-aos="fade-up"
         data-aos-anchor-placement="top-bottom">
-          Discover a world of stories, knowledge, and imagination. Browse our
+          Discover a world of stories, knowledge and imagination. Browse our
           eBook collections and find your next great read.
         </p>
       </header>

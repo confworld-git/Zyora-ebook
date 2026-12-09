@@ -40,16 +40,16 @@ const About = () => {
           </h1>
           <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             Welcome to ZYORA eLibrary, your digital destination for stories,
-            knowledge, inspiration, and ideas. We believe that a great book can
-            inspire a new perspective, spark creativity, build knowledge, and
+            knowledge, inspiration and ideas. We believe that a great book can
+            inspire a new perspective, spark creativity, build knowledge and
             open doors to endless possibilities. That's why we're bringing
             together a growing collection of digital E-Books designed for
-            curious minds, passionate readers, lifelong learners, and anyone who
+            curious minds, passionate readers, lifelong learners and anyone who
             loves discovering something new.
           </p>
           <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
             Whether you're looking for an engaging story, valuable knowledge,
-            educational resources, or fresh inspiration, ZYORA eLibrary makes
+            educational resources or fresh inspiration, ZYORA eLibrary makes
             discovering your next read simple and convenient.
           </p>
         </div>
@@ -75,7 +75,7 @@ const About = () => {
           place where readers could explore interesting content and access their
           favourite E-Books without unnecessary complications. Our goal is to
           bring together meaningful digital reading experiences across different
-          interests, subjects, and age groups — all in one convenient
+          interests, subjects and age groups — all in one convenient
           destination.
         </p>
       </section>
@@ -172,7 +172,7 @@ const About = () => {
               </h1>
               <p>
                 Discover a growing collection of E-Books covering stories,
-                education, knowledge, and everyday interests.
+                education, knowledge and everyday interests.
               </p>
             </div>
             <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
@@ -202,7 +202,7 @@ const About = () => {
                 Simple Shopping Experience
               </h1>
               <p>
-                Browse, choose, and purchase your favourite E-Books through a
+                Browse, choose and purchase your favourite E-Books through a
                 convenient online shopping experience.
               </p>
             </div>

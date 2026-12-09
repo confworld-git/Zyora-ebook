@@ -27,10 +27,10 @@ const Footer = () => {
           <h2 id="footer-links">Quick links</h2>
           <ul>
             <li>
-              <a href="/about">Categories</a>
+              <a href="/category">Categories</a>
             </li>
             <li>
-              <a href="/contact">E-Books</a>
+              <a href="/EBooks">E-Books</a>
             </li>
             <li>
               <a href="/contact">Contact</a>

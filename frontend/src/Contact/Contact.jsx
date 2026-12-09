@@ -39,7 +39,7 @@ function Contact() {
     >
       <SEO
         title="Contact ZYORA E-Books"
-        description="Contact the ZYORA eBook support team for help with purchases, digital downloads, and general enquiries."
+        description="Contact the ZYORA eBook support team for help with purchases, digital downloads and general enquiries."
         keywords="contact ZYORA, e-book support, digital download help"
         path="/contact"
         pageType="ContactPage"
@@ -71,7 +71,7 @@ function Contact() {
           data-aos-anchor-placement="top-bottom"
         >
           Have questions about ZYORA eBooks or digital downloads? Contact our
-          support team for assistance with purchases, downloads, and general
+          support team for assistance with purchases, downloads and general
           enquiries.
         </p>
         <a
@@ -134,7 +134,7 @@ function Contact() {
           </span>
         </div>
         <p className="contact-form-description">
-          Please fill in the details below, or send us an email directly.
+          Please fill in the details below or send us an email directly.
         </p>
 
         <form className="contact-form" onSubmit={handleSubmit}>

@@ -29,7 +29,7 @@ const Landingpage = () => {
   const { products, loading, error } = useProducts();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const MAX_BOOKS = 8;
+  const MAX_BOOKS = 12;
   const VISIBLE_BOOKS = 3;
 
   const recentBooks = useMemo(
@@ -71,7 +71,7 @@ const Landingpage = () => {
         </h1>
         <p data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           Your next favourite book is waiting. Explore a world of ebooks, enjoy
-          instant access, and carry your library wherever you go.
+          instant access and carry your library wherever you go.
         </p>
         <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           <button onClick={() => navigate("/EBooks")}>Browse all ebooks</button>

@@ -49,9 +49,9 @@ const Terms = () => {
             <strong>You may NOT:</strong>
           </p>
           <ul className="policy-list">
-            <li>Copy, resell, share, upload, or distribute the e-book or its content.</li>
+            <li>Copy, resell, share, upload or distribute the e-book or its content.</li>
             <li>
-              Post it on websites, groups, messaging channels, or file-sharing
+              Post it on websites, groups, messaging channels or file-sharing
               platforms.
             </li>
             <li>Modify it or claim it as your own work.</li>

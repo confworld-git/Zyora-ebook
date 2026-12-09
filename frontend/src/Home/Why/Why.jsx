@@ -128,10 +128,12 @@ const Why = () => {
             data-aos="fade-up"
             data-aos-anchor-placement="top-bottom"
           >
-            <div className="why-card__icon" aria-hidden="true">
-              {icon}
-            </div>
-            <h3>{title}</h3>
+            <h3>
+              <div className="why-card__icon" aria-hidden="true">
+                {icon}
+              </div>
+              {title}
+            </h3>
             <p>{description}</p>
           </article>
         ))}
