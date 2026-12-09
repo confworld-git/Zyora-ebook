@@ -294,6 +294,10 @@
   outline-offset: 3px;
 }
 
+.translate_show {
+  display: block;
+}
+
 @keyframes mobile-menu-fade-in {
   from {
     opacity: 0;
@@ -325,13 +329,20 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1060px) {
   .navbar {
     grid-template-columns: 1fr auto;
     padding: 0 16px;
+    align-items: center;
   }
   .nav-links {
     display: none;
+  }
+  .translate_hide {
+    display: none;
+  }
+  .translate_show {
+    display: block;
   }
   .nav-logo {
     grid-column: 1;
@@ -346,6 +357,23 @@
   }
   .menu {
     display: flex;
+  }
+  .nav-links,
+  .nav-actions {
+    padding-top: 0;
+  }
+  .nav-logo > svg {
+    display: none;
+  }
+  .nav-logo {
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .logo-content img {
+    height: 50px;
+    border-radius: 8px;
   }
 }
 
@@ -365,4 +393,65 @@
   border: 3px solid #fff;
   border-radius: 36px;
   overflow: hidden;
+}
+
+.goog-te-combo {
+  background-color: #fefeff !important;
+  color: var(--nav-primary) !important;
+  border: none !important;
+  border-radius: 600px !important;
+  padding: 8px 10px !important;
+}
+
+#google_translate_element .goog-te-gadget {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo {
+  max-width: 110px;
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 6px;
+  background-color: white;
+  color: #24314a;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo:focus-visible {
+  outline: none;
+}
+
+#google_translate_element .goog-te-gadget span,
+#google_translate_element .goog-te-gadget > a,
+#google_translate_element .goog-logo-link,
+#google_translate_element .goog-te-gadget .goog-te-combo ~ * {
+  display: none !important;
+}
+
+#google_translate_element .goog-te-gadget {
+  font-size: 0 !important;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo {
+  font-size: 12px !important;
+}
+
+@media (max-width: 350px) {
+  .logo-content img {
+    height: 40px;
+    border-radius: 8px;
+  }
+  .cta {
+    zoom: 0.8;
+  }
 }

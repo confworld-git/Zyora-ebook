@@ -148,6 +148,9 @@
     grid-template-columns: 1fr;
   }
   .shop-cat{
-    padding: 30px;
+    padding: 20px 30px 30px 30px;
+  }
+  .home_head_title{
+    font-size: 30px;
   }
 }

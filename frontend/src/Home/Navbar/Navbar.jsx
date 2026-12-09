@@ -3,6 +3,7 @@ import logo from "../../assets/ebook_logo.png";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import GoogleTranslate from "../../GoogleTranslate.jsx";
 
 const Navbar = () => {
   const { cartCount } = useCart();
@@ -117,6 +118,9 @@ const Navbar = () => {
           <i />
           <i />
         </button>
+        <div className="translate_hide">
+          <GoogleTranslate />
+        </div>
       </div>
 
       {isMenuOpen && (
@@ -166,6 +170,9 @@ const Navbar = () => {
               <a href="/cart" onClick={closeMenu}>
                 Cart
               </a>
+              <div className="translate_show">
+                <GoogleTranslate />
+              </div>
             </nav>
           </div>
         </div>

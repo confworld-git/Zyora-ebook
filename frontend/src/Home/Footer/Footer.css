@@ -111,6 +111,15 @@
   }
 }
 
+@media (max-width: 600px) {
+  .site-footer__bottom > div {
+    display: none;
+  }
+  .site-footer__bottom p {
+    color: white;
+  }
+}
+
 @media (max-width: 560px) {
   .site-footer {
     margin-top: 28px;

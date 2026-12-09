@@ -129,6 +129,12 @@
     --shift: 90px;
     height: 360px;
   }
+  .books_model>div{
+    height: 310px;
+  }
+    .landing_page {
+    padding: 30px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,12 +213,16 @@
     font-size: 45px;
     line-height: normal;
   }
-  /* .landing_page {
-    height: fit-content;
-    min-height: 70vh;
-    margin-bottom: 100px;
-  } */
   .books_model>div{
     height: 310px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home_content > h1{
+    font-size: 30px;
+  }
+  .home_content > div > button{
+    font-size: 12px;
   }
 }

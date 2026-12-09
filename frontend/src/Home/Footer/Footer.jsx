@@ -4,13 +4,12 @@ import logo from "../../assets/ebook_logo.png";
 const Footer = () => {
   return (
     <footer className="site-footer">
-      <div className="site-footer__inner">
-        <section
-          className="site-footer__brand"
-          aria-label="About Zyora"
-          data-aos="fade-up"
-          data-aos-anchor-placement="top-bottom"
-        >
+      <div
+        className="site-footer__inner"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
+        <section className="site-footer__brand" aria-label="About Zyora">
           <img src={logo} alt="Zyora eBooks" className="site-footer__logo" />
           <p>
             Your digital shelf for ebooks you can read on any screen. Buy once,
@@ -18,12 +17,7 @@ const Footer = () => {
           </p>
         </section>
 
-        <nav
-          className="site-footer__column"
-          aria-labelledby="footer-links"
-          data-aos="fade-up"
-          data-aos-anchor-placement="top-bottom"
-        >
+        <nav className="site-footer__column" aria-labelledby="footer-links">
           <h2 id="footer-links">Quick links</h2>
           <ul>
             <li>
@@ -38,12 +32,7 @@ const Footer = () => {
           </ul>
         </nav>
 
-        <nav
-          className="site-footer__column"
-          aria-labelledby="footer-policies"
-          data-aos="fade-up"
-          data-aos-anchor-placement="top-bottom"
-        >
+        <nav className="site-footer__column" aria-labelledby="footer-policies">
           <h2 id="footer-policies">Service and policies</h2>
           <ul>
             <li>
@@ -61,8 +50,6 @@ const Footer = () => {
         <section
           className="site-footer__column"
           aria-labelledby="footer-contact"
-          data-aos="fade-up"
-          data-aos-anchor-placement="top-bottom"
         >
           <h2 id="footer-contact">Get in touch</h2>
           <ul>
