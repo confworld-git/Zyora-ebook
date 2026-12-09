@@ -50,7 +50,7 @@ const Ebooks = () => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
   const { products, loading, error } = useProducts();
-  const [sortBy, setSortBy] = useState("a-z");
+  const [sortBy, setSortBy] = useState("new-old");
   const sortedProducts = [...products].sort((first, second) => {
     switch (sortBy) {
       case "z-a":
