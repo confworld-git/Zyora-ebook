@@ -1,5 +1,6 @@
 import Contact from "../models/contact.js";
 import mongoose from "mongoose";
+import { contactAlertTemplate } from "../utils/contactAlertTemplate.js";
 
 export const submitContact = async (req, res) => {
   try {
@@ -18,7 +19,7 @@ export const submitContact = async (req, res) => {
       phone: phone || "Not provided",
       message,
     });
-
+    contactAlertTemplate(name, email, phone, message);
     return res.status(201).json({
       success: true,
       message: "Your message has been submitted successfully!",

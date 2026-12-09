@@ -148,6 +148,7 @@
   font-size: 12px;
   font-weight: 650;
   letter-spacing: 0.5px;
+  text-align: center;
 }
 
 .product-data-table td {
@@ -156,6 +157,7 @@
   color: var(--product-data-ink);
   vertical-align: middle;
   font-size: 13px;
+  text-align: center;
 }
 
 .product-data-thumbnail {
@@ -213,7 +215,7 @@
 }
 
 .product-data-category {
-  min-width: 180px;
+  min-width: 120px;
   color: #5b5880 !important;
 }
 

@@ -260,6 +260,7 @@ const ProductData = ({ onNavigate }) => {
                 <th scope="col">Product</th>
                 <th scope="col">Status</th>
                 <th scope="col">Category</th>
+                <th scope="col">File status</th>
                 <th scope="col">Vendor</th>
                 <th scope="col">Actions</th>
               </tr>
@@ -306,6 +307,15 @@ const ProductData = ({ onNavigate }) => {
                     </td>
                     <td className="product-data-category">
                       {product.category || "—"}
+                    </td>
+                    <td>
+                      <span
+                        className={`product-data-status ${
+                          product.fileKey ? "is-active" : ""
+                        }`}
+                      >
+                        {product.fileKey ? "Active" : "Inactive"}
+                      </span>
                     </td>
                     <td className="product-data-vendor">
                       {product.author || "—"}

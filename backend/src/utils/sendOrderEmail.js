@@ -155,3 +155,163 @@ export const sendOrderEmail = async (order, downloads = []) => {
     text,
   });
 };
+
+export const sendOrderAdminAlert = async (order) => {
+  if (!process.env.SMTP_ADMIN) {
+    throw new Error("SMTP_ADMIN is not configured");
+  }
+
+  const formatPrice = (amount) => `$${Number(amount).toFixed(2)}`;
+
+  const itemRows = order.items
+    .map(
+      (item, index) => `
+        <tr>
+          <td style="padding:14px 16px;border-bottom:1px solid #eef0f4;background:${index % 2 === 0 ? "#ffffff" : "#fafbfc"};font-size:14px;line-height:20px;color:#172033;">${escapeHtml(item.title)}</td>
+          <td align="center" style="padding:14px 16px;border-bottom:1px solid #eef0f4;background:${index % 2 === 0 ? "#ffffff" : "#fafbfc"};font-size:14px;line-height:20px;color:#475069;">
+            <span style="display:inline-block;min-width:28px;padding:2px 10px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:bold;font-size:13px;">${item.quantity}</span>
+          </td>
+          <td align="right" style="padding:14px 16px;border-bottom:1px solid #eef0f4;background:${index % 2 === 0 ? "#ffffff" : "#fafbfc"};font-size:14px;line-height:20px;font-weight:bold;color:#172033;">${formatPrice(item.total)}</td>
+        </tr>`,
+    )
+    .join("");
+
+  const detailRow = (label, value) => `
+    <tr>
+      <td style="padding:8px 0;width:130px;font-size:12px;line-height:18px;text-transform:uppercase;letter-spacing:0.6px;color:#8a93a6;vertical-align:top;">${label}</td>
+      <td style="padding:8px 0;font-size:14px;line-height:20px;color:#172033;font-weight:bold;word-break:break-word;">${value}</td>
+    </tr>`;
+
+  const html = `
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>New order from zyora ebook</title>
+      </head>
+      <body style="margin:0;padding:0;background:#f3f4f8;font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:#172033;">
+        <!-- Preheader (inbox preview text) -->
+        <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+          ${escapeHtml(order.name)} just paid ${formatPrice(order.subtotal)} USD - Order ${escapeHtml(order.orderID)}
+        </div>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f8;">
+          <tr>
+            <td align="center" style="padding:32px 12px;">
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;background:#ffffff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(23,32,51,0.08);">
+
+                <!-- Header -->
+                <tr>
+                  <td style="background:#172033;padding:28px 32px;">
+                    <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a5b4fc;font-weight:bold;">ZYORA E-Books</p>
+                    <h1 style="margin:0;font-size:24px;line-height:30px;color:#ffffff;font-weight:bold;">New order from zyora ebook</h1>
+                  </td>
+                </tr>
+
+                <!-- Accent bar -->
+                <tr>
+                  <td style="height:4px;line-height:4px;font-size:4px;background:#6366f1;">&nbsp;</td>
+                </tr>
+
+                <!-- Total highlight -->
+                <tr>
+                  <td style="padding:28px 32px 8px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">
+                      <tr>
+                        <td style="padding:18px 20px;">
+                          <p style="margin:0 0 4px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#15803d;font-weight:bold;">&#10003; Payment received</p>
+                          <p style="margin:0;font-size:28px;line-height:34px;font-weight:bold;color:#14532d;">${formatPrice(order.subtotal)} <span style="font-size:14px;font-weight:normal;color:#15803d;">USD</span></p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Customer & order details -->
+                <tr>
+                  <td style="padding:24px 32px 8px;">
+                    <h2 style="margin:0 0 8px;font-size:15px;line-height:20px;color:#172033;text-transform:uppercase;letter-spacing:0.8px;">Order details</h2>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid #172033;">
+                      ${detailRow("Order ID", escapeHtml(order.orderID))}
+                      ${detailRow("Customer", escapeHtml(order.name))}
+                      ${detailRow("Email", escapeHtml(order.email))}
+                      ${detailRow("Phone", escapeHtml(order.number))}
+                      ${detailRow("Payment ID", escapeHtml(order.paymentId))}
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Items -->
+                <tr>
+                  <td style="padding:20px 32px 8px;">
+                    <h2 style="margin:0 0 12px;font-size:15px;line-height:20px;color:#172033;text-transform:uppercase;letter-spacing:0.8px;">Items ordered</h2>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border:1px solid #eef0f4;border-radius:10px;overflow:hidden;">
+                      <thead>
+                        <tr>
+                          <th align="left" style="padding:12px 16px;background:#f3f4f8;font-size:12px;letter-spacing:0.6px;text-transform:uppercase;color:#475069;">Item</th>
+                          <th align="center" style="padding:12px 16px;background:#f3f4f8;font-size:12px;letter-spacing:0.6px;text-transform:uppercase;color:#475069;">Qty</th>
+                          <th align="right" style="padding:12px 16px;background:#f3f4f8;font-size:12px;letter-spacing:0.6px;text-transform:uppercase;color:#475069;">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>${itemRows}</tbody>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Order total -->
+                <tr>
+                  <td style="padding:8px 32px 32px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td align="right" style="padding:16px 4px 0;font-size:14px;color:#475069;">
+                          Order total&nbsp;&nbsp;
+                          <span style="font-size:20px;font-weight:bold;color:#172033;">${formatPrice(order.subtotal)} USD</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                  <td style="padding:20px 32px;background:#fafbfc;border-top:1px solid #eef0f4;">
+                    <p style="margin:0;font-size:12px;line-height:18px;color:#8a93a6;text-align:center;">
+                      This is an automated admin notification from ZYORA E-Books.
+                    </p>
+                  </td>
+                </tr>
+
+              </table>
+
+            </td>
+          </tr>
+        </table>
+      </body>
+    </html>`;
+
+  const text = [
+    "New paid order",
+    `Order ID: ${order.orderID}`,
+    `Customer: ${order.name}`,
+    `Email: ${order.email}`,
+    `Phone: ${order.number}`,
+    `Payment ID: ${order.paymentId}`,
+    "",
+    "Items:",
+    ...order.items.map(
+      (item) => `- ${item.title} x ${item.quantity}: ${formatPrice(item.total)}`,
+    ),
+    "",
+    `Order total: ${formatPrice(order.subtotal)} USD`,
+  ].join("\n");
+
+  await transporter.sendMail({
+    from: `"ZYORA E-Books" <${process.env.SMTP_USER}>`,
+    to: process.env.SMTP_ADMIN,
+    subject: "New paid order - ZYORA E-Books",
+    html,
+    text,
+  });
+};
