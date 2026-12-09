@@ -29,7 +29,7 @@ function App() {
           duration: 3000,
           style: {
             fontSize: "13px",
-            fontWeight: "550",
+            fontWeight: "500",
             fontFamily: "poppins",
             zIndex: 99999,
           },

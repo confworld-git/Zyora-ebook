@@ -196,6 +196,114 @@
   border-color: var(--Secondary);
 }
 
+.dashboard-overview {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: clamp(22px, 3vw, 38px);
+}
+
+.dashboard-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboard-overview-header > div > p:last-child {
+  margin: 8px 0 0;
+  color: #77758d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dashboard-overview-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--dark-primary);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.dashboard-overview-primary:hover {
+  background: var(--Secondary);
+  transform: translateY(-2px);
+}
+
+.dashboard-overview-primary:focus-visible {
+  outline: 2px solid var(--Secondary);
+  outline-offset: 3px;
+}
+
+.dashboard-overview-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.dashboard-overview-stat {
+  display: flex;
+  /* min-height: 104px; */
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid rgba(3, 1, 100, 0.08);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 20, 63, 0.05);
+}
+
+.dashboard-overview-stat span {
+  color: #77758d;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.dashboard-overview-stat strong {
+  color: var(--dark-primary);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dashboard-overview-state {
+  margin: 26px 0 0;
+  color: #77758d;
+  font-size: 13px;
+}
+
+.dashboard-overview-error {
+  color: #a3261d;
+}
+
+.dashboard-overview-quick-actions {
+  margin-top: 34px;
+}
+
+.dashboard-overview-quick-actions h3 {
+  margin: 0;
+  color: var(--dark-primary);
+  font-size: 15px;
+}
+
+.dashboard-overview .dashboard-shortcuts {
+  margin-top: 14px;
+}
+
 .admin-auth-state {
   display: grid;
   min-height: 100vh;
@@ -244,6 +352,16 @@
   .bashboard_nav li button {
     padding: 11px 9px;
     font-size: 12px;
+  }
+
+  .dashboard-overview-header {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-overview-stats {
+    grid-template-columns: 1fr;
   }
 }
 

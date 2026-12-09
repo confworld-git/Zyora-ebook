@@ -38,7 +38,7 @@
 .contact-data-intro {
   margin: 8px 0 0;
   color: var(--contact-data-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -91,7 +91,7 @@
 .contact-data-panel-heading p {
   margin: 5px 0 0;
   color: var(--contact-data-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .contact-data-panel-mark {
