@@ -47,6 +47,13 @@
   overflow: hidden;
 }
 
+.about_video > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
 .about_video > video {
   width: 100%;
   height: 100%;

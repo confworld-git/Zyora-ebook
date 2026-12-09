@@ -28,8 +28,8 @@
 .site-footer__brand p {
   margin: 0;
   color: rgba(255, 255, 255, 0.76);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .site-footer__column h2 {
@@ -50,7 +50,7 @@
 
 .site-footer__column a {
   color: rgba(255, 255, 255, 0.76);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.6;
   text-decoration: none;
   transition: color 160ms ease;
@@ -70,7 +70,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(0, 0, 0, 0.12);
   position: relative;
-    border-radius: 0 0 30px 30px;
+  border-radius: 0 0 30px 30px;
 }
 
 .site-footer__bottom > div {

@@ -11,8 +11,8 @@
 body {
   padding: 0;
   margin: 0;
-  font-family: "poppins", sans-serif;
-    /* font-family: "arial" sans-serif; */
+  /* font-family: "poppins", sans-serif; */
+    font-family: "arial" sans-serif;
   /* border: 10px solid white; */
 }
 
@@ -25,12 +25,9 @@ h1 {
   color: var(--Secondary);
 }
 
-li,
+
 button,
-input,
-p,
-span,
-label {
+input {
   font-family: "poppins", sans-serif;
     /* font-family: "arial" sans-serif; */
 }

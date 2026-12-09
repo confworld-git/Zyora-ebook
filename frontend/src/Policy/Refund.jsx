@@ -29,7 +29,7 @@ const Refund = () => {
           <p>
             Email us at{" "}
             <a href="mailto:support@zyoraecom.in">support@zyoraecom.in</a>{" "}
-            within 7 days of your purchase with your order number and a short
+            within 24 hours of your purchase with your order number and a short
             description of the problem. We may ask for a screenshot. We will
             first try to fix the issue by sending a new file.
           </p>
@@ -39,7 +39,7 @@ const Refund = () => {
           <h2>Refund processing</h2>
           <p>
             Approved refunds are returned to the original payment method within
-            5–7 business days. The time it takes to appear in your account
+            14 business days. The time it takes to appear in your account
             depends on your bank or payment provider.
           </p>
         </section>

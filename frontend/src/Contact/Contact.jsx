@@ -1,7 +1,11 @@
 import "./Contact.css";
+import { useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import SEO from "../SEO.jsx";
+
+import "react-phone-number-input/style.css";
+import PhoneInput from "react-phone-number-input";
 
 const SUPPORT_EMAIL = "support@zyoraecom.in";
 const subject = "Support Request - ZYORA";
@@ -10,13 +14,15 @@ You can write your query here...
 Thank you.`;
 
 function Contact() {
+  const [phone, setPhone] = useState("");
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const data = {
       name: formData.get("name"),
       email: formData.get("email"),
-      phone: formData.get("phone") || "Not provided",
+      phone: phone || "Not provided",
       message: formData.get("message"),
     };
     try {
@@ -26,6 +32,7 @@ function Contact() {
       );
       toast.success("Message submitted successfully!");
       event.target.reset();
+      setPhone("");
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
     }
@@ -164,14 +171,18 @@ function Contact() {
 
           <div className="contact-field">
             <label htmlFor="contact-phone">
-              Phone <span>(optional)</span>
+              Phone number with country code
             </label>
-            <input
+            <PhoneInput
               id="contact-phone"
               name="phone"
               type="tel"
+              defaultCountry="US"
+              value={phone}
+              onChange={setPhone}
               placeholder="Your phone number"
               autoComplete="tel"
+              required
             />
           </div>
 

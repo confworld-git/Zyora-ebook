@@ -1,7 +1,8 @@
 import "./About.css";
 import book from "../assets/Images/book.png";
 import about from "../assets/Images/about.png";
-import about_vd from "../assets/Images/about1.mp4";
+import aboutGif from "../assets/Images/about.gif";
+import about_vd from "../assets/Images/ebooks.mp4";
 import stack from "../assets/Images/stack.jfif";
 import SEO from "../SEO.jsx";
 
@@ -16,6 +17,7 @@ const About = () => {
         pageType="AboutPage"
       />
       <div className="about_video">
+        {/* <img src={aboutGif} alt="" /> */}
         <video src={about_vd} loop autoPlay muted></video>
       </div>
       <section className="about_head_section">

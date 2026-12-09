@@ -29,12 +29,13 @@ function App() {
           duration: 3000,
           style: {
             fontSize: "13px",
+            fontWeight: "550",
             fontFamily: "poppins",
+            zIndex: 99999,
           },
         }}
       />
       <Routes>
-        {/* Customer Layout */}
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />

@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 import { useState } from "react";
 import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
-import empty from "../assets/Images/empty_cart.gif";
+// import empty from "../assets/Images/empty_cart.gif";
 import EmptyCart from "./EmptyCart.jsx";
 
 const loadRazorpay = () => {

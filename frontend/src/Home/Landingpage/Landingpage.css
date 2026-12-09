@@ -152,9 +152,9 @@
 
 .home_content > p {
   margin: 30px 0px;
-  font-size: 16px;
-  letter-spacing: 0.3px;
-  font-weight: 500;
+  font-size: 20px;
+  /* letter-spacing: 0.3px; */
+  /* font-weight: 600; */
 }
 
 .home_content > div {
