@@ -64,6 +64,7 @@ const resolveImageUrl = (imagePath) =>
 
 const ProductData = ({ onNavigate }) => {
   const [products, setProducts] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [actionError, setActionError] = useState("");
@@ -71,7 +72,17 @@ const ProductData = ({ onNavigate }) => {
   const [editingProduct, setEditingProduct] = useState(null);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState("");
-  const sortedProducts = [...products].sort((first, second) => {
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredProducts = products.filter((product) => {
+    if (!normalizedQuery) return true;
+
+    return [product.title, product.category].some((value) =>
+      String(value || "")
+        .toLowerCase()
+        .includes(normalizedQuery),
+    );
+  });
+  const sortedProducts = [...filteredProducts].sort((first, second) => {
     const dateDifference =
       getProductCreatedAt(second) - getProductCreatedAt(first);
     return (
@@ -228,6 +239,54 @@ const ProductData = ({ onNavigate }) => {
         </button>
       </header>
 
+      {!loading && !errorMessage && products.length > 0 && (
+        <div className="product-data-search">
+          <label htmlFor="product-data-search">
+            Search e-books
+          </label>
+          <div className="product-data-search-control">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="product-data-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search by title or category"
+              autoComplete="off"
+            />
+            {/* {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear product search"
+              >
+                Clear
+              </button>
+            )} */}
+          </div>
+          {/* {normalizedQuery && (
+            <p className="product-data-search-count" role="status">
+              {sortedProducts.length}{" "}
+              {sortedProducts.length === 1 ? "result" : "results"} found
+            </p>
+          )} */}
+        </div>
+      )}
+
       {actionError && !editingProduct && (
         <p className="product-data-alert" role="alert">
           {actionError}
@@ -250,6 +309,10 @@ const ProductData = ({ onNavigate }) => {
       ) : products.length === 0 ? (
         <p className="product-data-state">
           No products were found in the products collection.
+        </p>
+      ) : sortedProducts.length === 0 ? (
+        <p className="product-data-state">
+          No e-books match "{searchQuery.trim()}".
         </p>
       ) : (
         <div className="product-data-table-wrap">

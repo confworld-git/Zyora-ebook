@@ -62,6 +62,89 @@
   font-size: 20px;
 }
 
+.product-data-search {
+  display: grid;
+  grid-template-columns: minmax(180px, 420px) auto;
+  align-items: end;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+
+.product-data-search label {
+  grid-column: 1 / -1;
+  color: var(--product-data-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.product-data-search-control {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid rgba(3, 1, 100, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--product-data-muted);
+  box-shadow: 0 8px 22px rgba(23, 20, 63, 0.05);
+}
+
+.product-data-search-control > svg {
+  flex: 0 0 auto;
+  margin-left: 14px;
+}
+
+.product-data-search-control input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--product-data-ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.product-data-search-control input::placeholder {
+  color: #9693a7;
+}
+
+.product-data-search-control:focus-within {
+  border-color: var(--product-data-indigo);
+  box-shadow: 0 0 0 3px rgba(1, 26, 144, 0.12);
+}
+
+.product-data-search-control button {
+  align-self: stretch;
+  border: 0;
+  border-left: 1px solid #eeedf3;
+  border-radius: 0 11px 11px 0;
+  background: transparent;
+  color: var(--product-data-indigo);
+  padding: 0 13px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-data-search-control button:hover {
+  background: #f6f5fa;
+}
+
+.product-data-search-control button:focus-visible {
+  outline: 3px solid rgba(1, 26, 144, 0.35);
+  outline-offset: -3px;
+}
+
+.product-data-search-count {
+  margin: 0 0 12px;
+  color: var(--product-data-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .product-data-add-button {
   min-height: 42px;
   padding: 10px 18px;
@@ -491,6 +574,14 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 14px;
+  }
+
+  .product-data-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-data-search-count {
+    margin: 0;
   }
 
   .product-data-table-wrap {

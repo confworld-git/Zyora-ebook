@@ -17,8 +17,20 @@ const errorMessage = (error, fallback) =>
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredOrders = orders.filter((order) => {
+    if (!normalizedQuery) return true;
+
+    return [order.orderID, order.paymentId].some((value) =>
+      String(value || "")
+        .toLowerCase()
+        .includes(normalizedQuery),
+    );
+  });
 
   useEffect(() => {
     let active = true;
@@ -61,6 +73,52 @@ const Orders = () => {
         )}
       </header>
 
+      {!loading && !loadError && orders.length > 0 && (
+        <div className="orders-search">
+          <label htmlFor="orders-search">Search orders</label>
+          <div className="orders-search-control">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="orders-search"
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search by order ID or payment ID"
+              autoComplete="off"
+            />
+            {/* {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear order search"
+              >
+                Clear
+              </button>
+            )} */}
+          </div>
+          {/* {normalizedQuery && (
+            <p className="orders-search-count" role="status">
+              {filteredOrders.length}{" "}
+              {filteredOrders.length === 1 ? "result" : "results"} found
+            </p>
+          )} */}
+        </div>
+      )}
+
       <section className="orders-panel" aria-label="Order details">
         {loading ? (
           <p className="orders-state" role="status">
@@ -73,6 +131,10 @@ const Orders = () => {
         ) : orders.length === 0 ? (
           <p className="orders-state">
             No orders yet. Completed purchases will appear here.
+          </p>
+        ) : filteredOrders.length === 0 ? (
+          <p className="orders-state">
+            No orders match "{searchQuery.trim()}".
           </p>
         ) : (
           <div className="orders-table-wrap">
@@ -89,7 +151,7 @@ const Orders = () => {
                 </tr>
               </thead>
               <tbody>
-                {orders.map((order) => (
+                {filteredOrders.map((order) => (
                   <tr key={order._id}>
                     <td>
                       <div className="orders-customer">
@@ -111,7 +173,7 @@ const Orders = () => {
                             >
                               <div className="orders-item-details">
                                 <strong>{item.title || "Untitled item"}</strong>
-                                {item.author && <span>by {item.author}</span>}
+                                {order.paymentId && <span>{order.paymentId}</span>}
                                 <small className="orders-item-price">
                                   {item.quantity ?? 0} ×{" "}
                                   {formatCurrency(item.price)}

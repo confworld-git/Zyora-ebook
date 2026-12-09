@@ -14,7 +14,9 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
+  padding-bottom: 28px;
   margin-bottom: 28px;
+  border-bottom: 1px solid #f2f0ff; 
 }
 
 .orders-heading h2 {
@@ -53,6 +55,89 @@
 .orders-count small {
   color: var(--orders-muted);
   font-size: 12px;
+}
+
+.orders-search {
+  display: grid;
+  grid-template-columns: minmax(180px, 420px) auto;
+  align-items: end;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+}
+
+.orders-search label {
+  grid-column: 1 / -1;
+  color: var(--orders-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.orders-search-control {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid rgba(3, 1, 100, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--orders-muted);
+  box-shadow: 0 8px 22px rgba(23, 20, 63, 0.05);
+}
+
+.orders-search-control > svg {
+  flex: 0 0 auto;
+  margin-left: 14px;
+}
+
+.orders-search-control input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--orders-ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.orders-search-control input::placeholder {
+  color: #9693a7;
+}
+
+.orders-search-control:focus-within {
+  border-color: var(--orders-indigo);
+  box-shadow: 0 0 0 3px rgba(1, 26, 144, 0.12);
+}
+
+.orders-search-control button {
+  align-self: stretch;
+  border: 0;
+  border-left: 1px solid #eeedf3;
+  border-radius: 0 11px 11px 0;
+  background: transparent;
+  color: var(--orders-indigo);
+  padding: 0 13px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.orders-search-control button:hover {
+  background: #f6f5fa;
+}
+
+.orders-search-control button:focus-visible {
+  outline: 3px solid rgba(1, 26, 144, 0.35);
+  outline-offset: -3px;
+}
+
+.orders-search-count {
+  margin: 0 0 12px;
+  color: var(--orders-muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .orders-panel {
@@ -247,5 +332,13 @@
   .orders-heading {
     flex-direction: column;
     gap: 14px;
+  }
+
+  .orders-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .orders-search-count {
+    margin: 0;
   }
 }

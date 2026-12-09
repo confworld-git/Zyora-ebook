@@ -22,7 +22,7 @@
 .home_head_subtitle {
   padding: 0;
   margin: 8px 0px;
-  font-size: 20px;
+  /* font-size: 20px; */
 }
 
 .shop-cat__header {
@@ -79,9 +79,9 @@
 
 .cat-card__count {
   margin: 0px 0 0;
-  font-size: 18px;
+  font-size: 15px;
   padding: 4px 0px;
-  /* font-weight: 500; */
+  font-weight: 500;
 }
 
 .cat-card__recent-title {

@@ -16,7 +16,9 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
+  padding-bottom: 28px;
   margin-bottom: 28px;
+  border-bottom: 1px solid #f2f0ff;
 }
 
 .contact-data-kicker {
