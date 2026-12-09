@@ -354,8 +354,8 @@ const ProductData = ({ onNavigate }) => {
                     <td>
                       <div className="product-data-product-cell">
                         <strong>{product.title || "Untitled product"}</strong>
-                        {product.productType && (
-                          <small>{product.productType}</small>
+                        {product.price && (
+                          <small>${product.price}</small>
                         )}
                       </div>
                     </td>
