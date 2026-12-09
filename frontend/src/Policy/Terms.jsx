@@ -46,7 +46,7 @@ const Terms = () => {
             non-transferable license to read it for your own use.
           </p>
           <p className="policy-list-intro">
-            <strong>You may NOT:</strong>
+            <strong>You should NOT:</strong>
           </p>
           <ul className="policy-list">
             <li>Copy, resell, share, upload or distribute the e-book or its content.</li>
