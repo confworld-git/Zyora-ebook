@@ -71,7 +71,7 @@ const Footer = () => {
             <path d="M 260 90 H 0 C 30 90, 35 75, 49 50 C 62 25, 73 12, 100 12 H 160 C 187 12, 198 25, 211 50 C 225 75, 230 90, 260 90 Z" />
           </svg>
         </div>
-        <p>Copyright © 2026 ZYORA. All rights reserved.</p>
+        <p>Copyright © 2027 ZYORA. All rights reserved.</p>
       </div>
     </footer>
   );
