@@ -16,6 +16,12 @@ body {
   /* border: 10px solid white; */
 }
 
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
 h1 {
   font-family: "Fraunces", serif;
 }

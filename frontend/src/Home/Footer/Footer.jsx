@@ -6,8 +6,6 @@ const Footer = () => {
     <footer className="site-footer">
       <div
         className="site-footer__inner"
-        data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom"
       >
         <section className="site-footer__brand" aria-label="About Zyora">
           <img src={logo} alt="Zyora eBooks" className="site-footer__logo" />
