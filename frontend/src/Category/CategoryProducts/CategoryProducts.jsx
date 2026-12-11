@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 import SEO, { SITE_URL } from "../../SEO.jsx";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || "https://apiebooks.zyoraecom.in"
 ).replace(/\/$/, "");
 
 const resolveImageUrl = (imagePath) => {
@@ -113,8 +113,11 @@ const CategoryProducts = () => {
         </span>
       </header>
 
-      <div className="topbooks__grid" data-aos="fade-up"
-        data-aos-anchor-placement="top-bottom">
+      <div
+        className="topbooks__grid"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-bottom"
+      >
         {items.map((book) => {
           const title = book.title || "Untitled eBook";
           const imagePath =
@@ -162,7 +165,10 @@ const CategoryProducts = () => {
                     className="topbook-card__add"
                     type="button"
                     aria-label={`Add ${title} to cart`}
-                    onClick={() => addToCart(book)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      addToCart(book);
+                    }}
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

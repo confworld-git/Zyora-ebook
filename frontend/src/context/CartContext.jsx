@@ -1,5 +1,5 @@
-
 import { createContext, useContext, useState, useEffect } from "react";
+import { trackAddToCart } from "../analytics";
 
 const CartContext = createContext();
 
@@ -28,6 +28,9 @@ export const CartProvider = ({ children }) => {
   }, [cartData]);
 
   const addToCart = (data) => {
+    if (cartData.some((item) => item._id === data._id)) return;
+    const quantity = Math.max(1, Number(data.quantity) || 1);
+
     setCartData((prev) => {
       if (prev.some((item) => item._id === data._id)) return prev;
       return [
@@ -35,6 +38,7 @@ export const CartProvider = ({ children }) => {
         { ...data, quantity: Math.max(1, Number(data.quantity) || 1) },
       ];
     });
+    trackAddToCart(data, quantity);
   };
 
   const removeFromCart = (id) => {
@@ -60,10 +64,7 @@ export const CartProvider = ({ children }) => {
 
   const increaseQuantity = (index) => changeQuantity(index, 1);
   const decreaseQuantity = (index) => changeQuantity(index, -1);
-  const cartCount = cartData.reduce(
-    (count, item) => count + item.quantity,
-    0,
-  );
+  const cartCount = cartData.reduce((count, item) => count + item.quantity, 0);
 
   return (
     <CartContext.Provider

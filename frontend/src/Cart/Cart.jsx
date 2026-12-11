@@ -10,6 +10,11 @@ import "react-phone-number-input/style.css";
 import PhoneInput from "react-phone-number-input";
 // import empty from "../assets/Images/empty_cart.gif";
 import EmptyCart from "./EmptyCart.jsx";
+import { trackPurchase } from "../analytics.js";
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "https://apiebooks.zyoraecom.in"
+).replace(/\/$/, "");
 
 const loadRazorpay = () => {
   return new Promise((resolve) => {
@@ -110,7 +115,17 @@ const Cart = () => {
                 "Payment verification response is missing order details.",
               );
             }
-
+            try {
+              trackPurchase({
+                id:
+                  verifyResponse.data.orderID ||
+                  paymentResponse.razorpay_payment_id,
+                total: verifiedOrder.subtotal,
+                items: verifiedOrder.items,
+              });
+            } catch (trackingError) {
+              console.error("Purchase tracking failed:", trackingError);
+            }
             clearCart();
             navigate("/payment_success", {
               state: {
@@ -156,6 +171,12 @@ const Cart = () => {
     }
   };
 
+  const resolveImageUrl = (imagePath) => {
+    if (!imagePath) return "";
+    if (/^https?:\/\//i.test(imagePath)) return imagePath;
+    return `${API_BASE_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
+  };
+
   return (
     <div className="cart">
       <div
@@ -196,6 +217,10 @@ const Cart = () => {
               data-aos-anchor-placement="top-bottom"
             >
               {cartData.map((data, index) => {
+                const imagePath =
+                  data.coverImage ||
+                  data.images?.find((image) => image.url)?.url;
+                const imageUrl = resolveImageUrl(imagePath);
                 return (
                   <section key={data._id || index} className="cart_list_data">
                     <div
@@ -203,7 +228,7 @@ const Cart = () => {
                       onClick={() => navigate(`/Ebooks/${slugify(data.title)}`)}
                     >
                       <BookCover
-                        src={`http://localhost:5000${data.coverImage}`}
+                        src={imageUrl}
                         rotate={0}
                         hoverRotate={4}
                         width={112}
