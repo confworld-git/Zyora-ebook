@@ -121,7 +121,7 @@ const Cart = () => {
                   verifyResponse.data.orderID ||
                   paymentResponse.razorpay_payment_id,
                 total: verifiedOrder.subtotal,
-                items: verifiedOrder.items,
+                items: cartData,
               });
             } catch (trackingError) {
               console.error("Purchase tracking failed:", trackingError);
