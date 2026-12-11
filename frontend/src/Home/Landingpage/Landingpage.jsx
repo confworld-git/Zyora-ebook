@@ -75,7 +75,7 @@ const Landingpage = () => {
         </p>
         <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
           <button onClick={() => navigate("/EBooks")}>Browse all ebooks</button>
-          <button>See categories</button>
+          <button onClick={() => navigate("/category")}>See categories</button>
         </div>
       </div>
 

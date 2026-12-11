@@ -1,4 +1,5 @@
 import "./Why.css";
+import { useNavigate } from "react-router-dom";
 
 const BENEFITS = [
   {
@@ -79,6 +80,7 @@ const BENEFITS = [
 ];
 
 const Why = () => {
+  const navigate = useNavigate()
   return (
     <section
       className="why"
@@ -110,6 +112,7 @@ const Why = () => {
           type="button"
           data-aos="fade-up"
           data-aos-anchor-placement="top-bottom"
+          onClick={()=>navigate("/Ebooks")}
         >
           Start reading
           <span aria-hidden="true">↗</span>
