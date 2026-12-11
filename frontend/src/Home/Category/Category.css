@@ -6,8 +6,8 @@
   --ink: #17143f;
   --muted: #5b5880;
   --accent: #4a3aff;
-  max-width: 1240px;
-  margin: 0 auto;
+  /* max-width: 1240px;
+  margin: 0 auto; */
   padding: 40px 60px;
   color: var(--ink);
 }
