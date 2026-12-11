@@ -157,7 +157,12 @@ const Category = ({ categories = CATEGORIES }) => {
         recentTitle: recentBook?.title || "",
       };
     },
-  ).sort((first, second) => first.name.localeCompare(second.name));
+  )
+    .sort(
+      (first, second) =>
+        second.count - first.count || first.name.localeCompare(second.name),
+    )
+    .slice(0, 4);
 
   return (
     <section
