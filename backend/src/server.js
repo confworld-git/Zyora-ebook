@@ -12,6 +12,7 @@ import orderRoute from "./routes/orderRoute.js";
 import authRoutes from "./routes/authRoutes.js";
 
 import { seedAdmin } from "./scripts/seedAdmin.js";
+import { seedProducts } from "./scripts/seedProducts.js";
 
 // Initialize Express
 const app = express();
@@ -60,6 +61,7 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
+    await seedProducts();
     console.log("Seeding admin...");
     try {
       await seedAdmin();
