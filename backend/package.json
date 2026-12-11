@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "npm run seed:admin && nodemon src/server.js",
+    "dev": "nodemon src/server.js",
     "test": "node --test",
     "seed:admin": "node src/scripts/seedAdmin.js"
   },

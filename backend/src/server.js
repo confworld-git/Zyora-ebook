@@ -11,6 +11,8 @@ import productRoutes from "./routes/productRoutes.js";
 import orderRoute from "./routes/orderRoute.js";
 import authRoutes from "./routes/authRoutes.js";
 
+import { seedAdmin } from "./scripts/seedAdmin.js";
+
 // Initialize Express
 const app = express();
 const coverUploadsDirectory = fileURLToPath(
@@ -58,7 +60,14 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
-
+    console.log("Seeding admin...");
+    try {
+      await seedAdmin();
+      console.log("Admin seed finished successfully.");
+    } catch (error) {
+      console.error("Admin seed failed:", error.message);
+      console.error(error.stack);
+    }
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
       console.log(`URL: http://localhost:${PORT}`);
