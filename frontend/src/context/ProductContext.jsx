@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 
 const ProductContext = createContext(null);
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://apiebooks.zyoraecom.in";
 
 export function ProductProvider({ children }) {
   const [products, setProducts] = useState([]);
