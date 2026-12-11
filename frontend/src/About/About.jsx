@@ -1,12 +1,13 @@
 import "./About.css";
 import book from "../assets/Images/book.png";
 import about from "../assets/Images/about.png";
-import aboutGif from "../assets/Images/about.gif";
 import about_vd from "../assets/Images/ebooks.mp4";
 import stack from "../assets/Images/stack.jfif";
 import SEO from "../SEO.jsx";
+import { useNavigate } from "react-router-dom";
 
 const About = () => {
+  const navigate = useNavigate();
   return (
     <div className="about">
       <SEO
@@ -254,7 +255,11 @@ const About = () => {
           data-aos="fade-up"
           data-aos-anchor-placement="top-bottom"
         />
-        <button data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+        <button
+          onClick={() => navigate("/EBooks")}
+          data-aos="fade-up"
+          data-aos-anchor-placement="top-bottom"
+        >
           Explore E-Books
         </button>
       </section>

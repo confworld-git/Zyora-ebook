@@ -176,6 +176,12 @@
   cursor: pointer;
 }
 
+@media (max-width: 950px) {
+  .about_why > section {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 600px) {
   .about_head_section {
     flex-direction: column;
@@ -186,9 +192,6 @@
   }
   .about_why {
     margin: 0px 10px;
-  }
-  .about_why > section {
-    flex-direction: column;
   }
   .about_start > img {
     width: 100%;
@@ -201,5 +204,8 @@
   }
   .about_start {
     margin-top: 0px;
+  }
+  .about_why > section > div > img {
+    width: 100%;
   }
 }

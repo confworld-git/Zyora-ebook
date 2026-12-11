@@ -16,7 +16,7 @@ import ProtectedRoute from "./ProtectedRoute.jsx";
 import Shipping from "./Policy/Shipping.jsx";
 import Refund from "./Policy/Refund.jsx";
 import Terms from "./Policy/Terms.jsx";
-import ScrollToTop from "./components/ScrollToTop";
+import ScrollToTop from "./ScrollToTop";
 
 import { Toaster } from "react-hot-toast";
 
