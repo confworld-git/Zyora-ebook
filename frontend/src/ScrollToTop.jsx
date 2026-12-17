@@ -2,7 +2,10 @@ import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { getLenis } from "./useSmoothScroll.js";
 
-if ("scrollRestoration" in window.history) {
+if (
+  typeof window !== "undefined" &&
+  "scrollRestoration" in window.history
+) {
   window.history.scrollRestoration = "manual";
 }
 

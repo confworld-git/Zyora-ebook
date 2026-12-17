@@ -52,7 +52,7 @@ export default function BookCover({
           className="book-cover"
           style={src ? undefined : { background: placeholder }}
         >
-          {src && <img src={src} alt={alt} loading="lazy" />}
+          {src && <img src={src} alt={alt} decoding="async" fetchPriority="high" loading="lazy" />}
         </div>
       </div>
     </div>

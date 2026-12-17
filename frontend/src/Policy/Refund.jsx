@@ -1,8 +1,14 @@
 import "./Policy.css";
+import SEO from "../SEO.jsx";
 
 const Refund = () => {
   return (
     <main className="policy-page">
+      <SEO
+        title="Refund Policy"
+        description="Refund and cancellation policy of ZYORA E-Books."
+        path="/refund-policy"
+      />
       <article className="policy-card">
         <h1>Return and Refund Policy</h1>
         <p className="policy-intro" style={{marginBottom:"10px"}}>

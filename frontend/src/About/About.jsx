@@ -256,7 +256,7 @@ const About = () => {
           data-aos-anchor-placement="top-bottom"
         />
         <button
-          onClick={() => navigate("/EBooks")}
+          onClick={() => navigate("/Ebooks")}
           data-aos="fade-up"
           data-aos-anchor-placement="top-bottom"
         >

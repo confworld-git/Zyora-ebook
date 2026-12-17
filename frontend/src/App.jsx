@@ -20,10 +20,10 @@ import ScrollToTop from "./ScrollToTop";
 
 import { Toaster } from "react-hot-toast";
 
-function App() {
+export function AppRoutes({ scrollToTop = true }) {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
+    <>
+      {scrollToTop && <ScrollToTop />}
       <Toaster
         position="top-right"
         reverseOrder={false}
@@ -57,6 +57,14 @@ function App() {
         <Route path="/Login" element={<Login />} />
         <Route path="/payment_success" element={<Success />} />
       </Routes>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

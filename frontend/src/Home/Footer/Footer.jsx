@@ -22,7 +22,7 @@ const Footer = () => {
               <a href="/category">Categories</a>
             </li>
             <li>
-              <a href="/EBooks">E-Books</a>
+              <a href="/Ebooks">E-Books</a>
             </li>
             <li>
               <a href="/contact">Contact</a>

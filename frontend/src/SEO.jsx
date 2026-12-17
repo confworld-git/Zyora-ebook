@@ -15,9 +15,7 @@ const SEO = ({
   pageType = "WebPage",
   structuredData = [],
 }) => {
-  const fullTitle = title.includes("ZYORA")
-    ? title
-    : `${title} | ${SITE_NAME}`;
+  const fullTitle = title.includes("ZYORA") ? title : `${title} | ${SITE_NAME}`;
 
   const canonicalURL = `${SITE_URL}${path}`;
   const jsonLd = {
@@ -59,9 +57,7 @@ const SEO = ({
       {/* Basic SEO */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
-      {keywords && (
-        <meta name="keywords" content={keywords} />
-      )}
+      {keywords && <meta name="keywords" content={keywords} />}
       <meta
         name="robots"
         content={

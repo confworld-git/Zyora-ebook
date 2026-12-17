@@ -74,7 +74,7 @@ const Landingpage = () => {
           instant access and carry your library wherever you go.
         </p>
         <div data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-          <button onClick={() => navigate("/EBooks")}>Browse all ebooks</button>
+          <button onClick={() => navigate("/Ebooks")}>Browse all ebooks</button>
           <button onClick={() => navigate("/category")}>See categories</button>
         </div>
       </div>

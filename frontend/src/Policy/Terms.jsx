@@ -1,8 +1,14 @@
 import "./Policy.css";
+import SEO from "../SEO.jsx";
 
 const Terms = () => {
   return (
     <main className="policy-page">
+      <SEO
+        title="Terms of Service"
+        description="Terms of service for ZYORA E-Books."
+        path="/terms-of-service"
+      />
       <article className="policy-card">
         <h1>Terms of Service</h1>
         <p className="policy-intro" style={{marginBottom:"10px"}}>

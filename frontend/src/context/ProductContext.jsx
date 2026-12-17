@@ -4,9 +4,10 @@ const ProductContext = createContext(null);
 
 const API_URL = import.meta.env.VITE_API_URL || "https://apiebooks.zyoraecom.in";
 
-export function ProductProvider({ children }) {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+export function ProductProvider({ children, initialProducts }) {
+  const hasInitialProducts = Array.isArray(initialProducts);
+  const [products, setProducts] = useState(initialProducts || []);
+  const [loading, setLoading] = useState(!hasInitialProducts);
   const [error, setError] = useState(null);
 
   const fetchProducts = useCallback(async () => {
@@ -27,8 +28,9 @@ export function ProductProvider({ children }) {
   }, []);
 
   useEffect(() => {
+    if (hasInitialProducts) return;
     fetchProducts();
-  }, [fetchProducts]);
+  }, [fetchProducts, hasInitialProducts]);
 
   const getProductById = (id) => products.find((p) => p._id === id);
 

@@ -1,8 +1,14 @@
 import "./Policy.css";
+import SEO from "../SEO.jsx";
 
 const Shipping = () => {
   return (
     <main className="policy-page">
+      <SEO
+        title="Shipping Policy"
+        description="Shipping and delivery policy of ZYORA E-Books."
+        path="/shipping-policy"
+      />
       <article className="policy-card">
         <h1>Shipping Policy (Digital Delivery)</h1>
         <p className="policy-intro">

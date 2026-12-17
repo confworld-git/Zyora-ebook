@@ -5,9 +5,11 @@ const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cartData, setCartData] = useState(() => {
+    if (typeof window === "undefined") return [];
+
     try {
       const savedCart = JSON.parse(
-        localStorage.getItem("zyora_ebook_cart") || "[]",
+        window.localStorage.getItem("zyora_ebook_cart") || "[]",
       );
       if (!Array.isArray(savedCart)) {
         throw new TypeError("Saved cart data must be an array.");
@@ -24,7 +26,9 @@ export const CartProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem("zyora_ebook_cart", JSON.stringify(cartData));
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem("zyora_ebook_cart", JSON.stringify(cartData));
+    }
   }, [cartData]);
 
   const addToCart = (data) => {
