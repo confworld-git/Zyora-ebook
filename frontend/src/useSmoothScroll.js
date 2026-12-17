@@ -10,8 +10,8 @@ export default function useSmoothScroll() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      lerp: 0.09, // responsive, still soft
-      wheelMultiplier: 2.2, // fast: each notch travels about twice as far
+      lerp: 0.065,          // was 0.1, lower = smoother, longer glide
+      wheelMultiplier: 0.85, // less distance per wheel notch, so steps blend together
       smoothWheel: true,
       autoRaf: true,
     });
