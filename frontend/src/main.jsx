@@ -11,7 +11,7 @@ import "aos/dist/aos.css";
 
 AOS.init({
   duration: 600,
-  once: false,
+  once: true,
   offset: 100,
   easing: "ease-in-out",
 });
